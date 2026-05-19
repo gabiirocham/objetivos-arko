@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arko — Guia Interativo de Objetivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07111f;--navy2:#0c1a30;--navy3:#112240;--navy4:#172d54;
+  --green:#2ecc71;--gdim:rgba(46,204,113,.14);--glow:rgba(46,204,113,.3);
+  --white:#fff;--off:#e8eef8;--muted:rgba(232,238,248,.5);--muted2:rgba(232,238,248,.28);
+  --border:rgba(255,255,255,.07);--border2:rgba(46,204,113,.22);
+  --card:rgba(255,255,255,.035);--warn:#e8925d;--warn-dim:rgba(232,146,93,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--navy2)}::-webkit-scrollbar-thumb{background:var(--navy4);border-radius:2px}
+
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 85% 65% at 10% 5%,rgba(26,58,107,.5) 0%,transparent 55%),
+             radial-gradient(ellipse 55% 45% at 88% 88%,rgba(46,204,113,.06) 0%,transparent 50%)}
+
+/* VIEWS */
+.view{display:none;min-height:100vh}
+.view.active{display:block;animation:up .38s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;height:60px;
+  background:rgba(7,17,31,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:16px;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0}
+.nav-logo svg{width:34px;height:34px}
+.nav-logo-t{font-size:19px;font-weight:900;letter-spacing:2.5px}
+.nav-logo-s{font-size:7px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.nav-sep{width:1px;height:26px;background:var(--border);flex-shrink:0}
+.nav-crumb{font-size:11px;color:var(--muted)}
+.nav-crumb b{color:var(--green)}
+.nav-sp{flex:1}
+.nav-btn{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);
+  color:var(--muted);font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--green);color:var(--green)}
+.nav-btn svg{width:12px;height:12px}
+
+/* WRAP */
+.w{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 24px}
+
+/* ═══════════ HOME ═══════════ */
+.home-hero{padding:64px 0 52px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;
+  background:var(--gdim);border:1px solid var(--border2);
+  color:var(--green);font-size:10px;font-weight:700;letter-spacing:2px;
+  padding:5px 16px;border-radius:20px;margin-bottom:24px;text-transform:uppercase}
+.eyebrow i{width:5px;height:5px;background:var(--green);border-radius:50%;display:inline-block}
+.hero-h{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1.0;letter-spacing:-1px;margin-bottom:14px}
+.hero-h em{font-style:italic;font-family:'Lora',serif;font-weight:400;
+  background:linear-gradient(130deg,#2ecc71,#7ef5b0,#2ecc71);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:14px;font-weight:300;max-width:480px;margin:0 auto 36px}
+.gline{width:52px;height:3px;background:var(--green);margin:0 auto 52px;border-radius:2px}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:0;
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  max-width:520px;margin:0 auto 64px;background:var(--card)}
+.stat{flex:1;padding:18px 20px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-size:26px;font-weight:900;color:var(--green)}
+.stat-l{font-size:9.5px;color:var(--muted);letter-spacing:.5px;margin-top:3px}
+
+/* PILLARS */
+.sec-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:16px;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:72px}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:7px 16px;font-size:11px;font-weight:600;color:var(--muted);
+  display:flex;align-items:center;gap:6px;transition:all .2s;cursor:default}
+.pill .d{width:5px;height:5px;background:var(--green);border-radius:50%}
+.pill:hover{border-color:var(--green);color:var(--white);background:var(--gdim)}
+
+/* OBJ GRID */
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.sh h2{font-size:21px;font-weight:800}
+.sh-c{background:var(--gdim);border:1px solid var(--border2);color:var(--green);
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:72px}
+@media(max-width:900px){.og{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.og{grid-template-columns:1fr}}
+
+.oc{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:24px 20px 20px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .28s,border-color .28s,box-shadow .28s;
+  display:flex;flex-direction:column;gap:12px}
+.oc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.oc:hover{transform:translateY(-5px);border-color:rgba(46,204,113,.3);
+  box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.oc:hover::after{transform:scaleX(1)}
+.oc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.oc-icon{width:48px;height:48px;border-radius:12px;background:var(--gdim);
+  border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:22px}
+.oc-arr{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;
+  transition:all .25s;flex-shrink:0}
+.oc:hover .oc-arr{background:var(--green);border-color:var(--green);color:var(--navy)}
+.oc-t{font-size:14px;font-weight:800;line-height:1.25;margin-top:1px}
+.oc-s{font-size:11px;color:var(--muted);font-weight:300;line-height:1.5;margin-top:5px}
+.oc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ot{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;
+  padding:3px 9px;font-size:10px;font-weight:600;color:var(--muted)}
+
+/* PROCESS */
+.proc{border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:64px}
+@media(max-width:680px){.proc{grid-template-columns:repeat(2,1fr)}}
+.ps{padding:22px 18px;border-right:1px solid var(--border);background:var(--card)}
+.ps:last-child{border-right:none}
+.ps-n{font-size:34px;font-weight:900;color:rgba(46,204,113,.11);font-family:'Lora',serif;line-height:1;margin-bottom:8px}
+.ps-l{font-size:13px;font-weight:700;margin-bottom:4px}
+.ps-d{font-size:11px;color:var(--muted);line-height:1.6;font-weight:300}
+
+.hfooter{border-top:1px solid var(--border);padding:24px 0;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hft{font-size:10px;color:var(--muted2);letter-spacing:2px;text-transform:uppercase}
+
+/* ═══════════ DETAIL ═══════════ */
+.dh{padding:48px 0 40px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:start}
+@media(max-width:680px){.dh{grid-template-columns:1fr}}
+.d-ey{display:flex;align-items:center;gap:8px;color:var(--green);font-size:10px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.d-ey::before{content:'';display:inline-block;width:22px;height:2px;background:var(--green);border-radius:1px}
+.d-title{font-size:clamp(28px,4vw,52px);font-weight:900;line-height:1.05;letter-spacing:-.5px;margin-bottom:12px}
+.d-title em{font-style:italic;font-family:'Lora',serif;color:var(--green);font-weight:400}
+.d-lead{font-size:14px;color:var(--muted);font-weight:300;line-height:1.75;max-width:580px}
+.d-badge{background:var(--gdim);border:1px solid var(--border2);border-radius:16px;
+  padding:18px 22px;text-align:center;flex-shrink:0;min-width:150px}
+.d-badge-ic{font-size:40px;margin-bottom:8px}
+.d-badge-l{font-size:9px;color:var(--green);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+
+/* STEP NAV (guided flow) */
+.step-nav{
+  background:var(--navy3);border:1px solid var(--border);border-radius:14px;
+  padding:20px 24px;margin-bottom:36px;
+  display:flex;align-items:center;gap:0;overflow-x:auto;
+}
+.step-nav::-webkit-scrollbar{height:3px}
+.snav-item{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  padding:6px 14px;border-radius:20px;white-space:nowrap;
+  font-size:11px;font-weight:600;color:var(--muted);
+  transition:all .2s;flex-shrink:0;
+}
+.snav-item.active{background:var(--gdim);color:var(--green);border:1px solid var(--border2)}
+.snav-item:hover:not(.active){color:var(--white)}
+.snav-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);
+  font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0}
+.snav-item.active .snav-num{background:var(--green);color:var(--navy)}
+.snav-arr{color:var(--muted2);font-size:12px;margin:0 4px;flex-shrink:0}
+
+/* STEP CONTENT */
+.step-body{display:none}
+.step-body.active{display:block;animation:up .3s ease}
+
+/* DSEC */
+.dsec{margin-bottom:44px}
+.dsec-t{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);
+  margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.dsec-t::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* BLOCKS */
+.bg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.bg2,.bg3{grid-template-columns:1fr}}
+.blk{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 18px;position:relative;overflow:hidden}
+.blk-ac{position:absolute;top:0;left:0;width:3px;height:100%;background:var(--green);border-radius:2px 0 0 2px}
+.blk-ic{font-size:20px;margin-bottom:8px}
+.blk-l{font-size:12px;font-weight:700;letter-spacing:.2px;margin-bottom:7px}
+.blk-t{font-size:12.5px;color:rgba(232,238,248,.7);line-height:1.65;font-family:'Lora',serif;font-weight:400}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column}
+.fstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.fstep:last-child{border-bottom:none}
+.fn{width:32px;height:32px;border-radius:50%;background:var(--gdim);border:1px solid var(--border2);
+  color:var(--green);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ft{font-size:12.5px;font-weight:700;margin-bottom:5px}
+.fd{font-size:12px;color:var(--muted);line-height:1.65}
+.fd strong{color:var(--off);font-weight:600}
+.fd em{color:var(--green);font-style:normal;font-weight:700}
+
+/* HIGHLIGHT */
+.hl{background:linear-gradient(135deg,rgba(46,204,113,.09),rgba(46,204,113,.04));
+  border:1px solid var(--border2);border-radius:12px;padding:22px;
+  display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.hl-ic{font-size:22px;flex-shrink:0;margin-top:1px}
+.hl-t{font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:6px}
+.hl-d{font-size:12.5px;color:var(--muted);line-height:1.7;font-family:'Lora',serif}
+
+/* WARN BOX */
+.wb{background:var(--warn-dim);border:1px solid rgba(232,146,93,.3);border-radius:12px;
+  padding:18px 20px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.wb-ic{font-size:18px;flex-shrink:0}
+.wb-t{font-size:12px;font-weight:700;color:var(--warn);margin-bottom:4px}
+.wb-d{font-size:12px;color:rgba(232,146,93,.8);line-height:1.65}
+
+/* QUOTE */
+.qt{border-left:3px solid var(--green);padding:14px 18px;background:var(--card);
+  border-radius:0 10px 10px 0;margin:8px 0}
+.qt-t{font-size:14px;color:var(--off);font-family:'Lora',serif;font-style:italic;line-height:1.7}
+.qt-a{font-size:9.5px;color:var(--green);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:7px}
+
+/* CALC */
+.calc{background:var(--navy3);border:1px solid var(--border2);border-radius:12px;padding:24px;margin:12px 0}
+.calc-t{font-size:12px;font-weight:700;color:var(--green);margin-bottom:14px;letter-spacing:.3px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--border)}
+.calc-row:last-child{border-bottom:none}
+.calc-l{font-size:12px;color:var(--muted);font-weight:300}
+.calc-v{font-size:13px;font-weight:700;color:var(--white)}
+.calc-v.g{color:var(--green)}
+.calc-v.r{color:var(--warn)}
+.calc-v.b{color:#7eb8f5}
+.calc-sep{padding:8px 0;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted2)}
+
+/* SELIC COMPARE */
+.sc2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.sc2{grid-template-columns:1fr}}
+.sc-card{border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.sc-card.bad{border-color:rgba(232,146,93,.3);background:rgba(232,146,93,.05)}
+.sc-card.good{border-color:rgba(46,204,113,.3);background:rgba(46,204,113,.05)}
+.sc-em{font-size:26px;margin-bottom:8px}
+.sc-c{font-size:12px;font-weight:700;margin-bottom:5px}
+.sc-c.bad{color:var(--warn)}.sc-c.good{color:var(--green)}
+.sc-d{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* COMPARE TABLE */
+.ctable{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:12px 0}
+.crow{display:grid;border-bottom:1px solid var(--border)}
+.crow:last-child{border-bottom:none}
+.crow.h3{grid-template-columns:1.1fr 1.5fr 1.5fr}
+.crow.h4{grid-template-columns:1fr 1fr 1fr 1fr}
+.crow.header{background:var(--navy3)}
+.cc{padding:12px 14px;font-size:11.5px;border-right:1px solid var(--border);line-height:1.5}
+.cc:last-child{border-right:none}
+.crow.header .cc{font-weight:700;font-size:10px;letter-spacing:.5px;color:var(--green);text-transform:uppercase}
+.cc.pro{color:#5de8a0;font-size:11px}.cc.con{color:#e87c5d;font-size:11px}.cc.warn{color:var(--warn);font-size:11px}
+
+/* CHECKLIST */
+.cl{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;
+  background:var(--card);border:1px solid var(--border);border-radius:9px}
+.cb{width:18px;height:18px;border-radius:4px;border:2px solid var(--green);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  color:var(--green);font-size:10px;margin-top:1px}
+.cl-l{font-size:12px;color:rgba(232,238,248,.8);line-height:1.55}
+.cl-l strong{color:var(--white);font-weight:700}
+
+/* TRIPOD */
+.tripod{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media(max-width:600px){.tripod{grid-template-columns:1fr}}
+.tri{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px;text-align:center}
+.tri-ic{font-size:26px;margin-bottom:10px}
+.tri-n{font-size:12.5px;font-weight:700;margin-bottom:5px}
+.tri-d{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* MILHAS BOX */
+.milhas-flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:12px 0}
+.mf-item{background:var(--navy3);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;text-align:center;flex:1;min-width:120px}
+.mf-item.green{background:var(--gdim);border-color:var(--border2)}
+.mf-val{font-size:20px;font-weight:900;color:var(--white);line-height:1}
+.mf-val.g{color:var(--green)}
+.mf-label{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+.mf-arr{font-size:18px;color:var(--green);padding:0 8px;flex-shrink:0;align-self:center}
+
+/* STEP FOOTER BTNS */
+.step-footer{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  margin-top:36px;padding-top:24px;border-top:1px solid var(--border);
+}
+.sfb-l{font-size:10px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase}
+
+/* CTA BUTTONS */
+.cta{display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:var(--navy);
+  font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:10px 22px;border-radius:24px;cursor:pointer;
+  text-decoration:none;border:none;transition:all .2s}
+.cta:hover{background:#5de8a0;transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,204,113,.3)}
+.cta svg{width:14px;height:14px}
+.cta.outline{background:transparent;color:var(--green);border:1px solid var(--green)}
+.cta.outline:hover{background:var(--gdim)}
+.cta.warn-btn{background:var(--warn);color:var(--white)}
+.cta.warn-btn:hover{background:#f0a070}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* AMORT BANNER */
+.amort-banner{
+  background:linear-gradient(135deg,rgba(26,58,107,.6),rgba(17,34,64,.8));
+  border:1px solid rgba(126,184,245,.2);border-radius:14px;
+  padding:24px;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin:16px 0;
+}
+.ab-left{}
+.ab-t{font-size:14px;font-weight:800;margin-bottom:6px}
+.ab-d{font-size:12px;color:var(--muted);line-height:1.6;max-width:480px}
+
+/* PLATFORM BANNER */
+.plat-banner{
+  background:linear-gradient(135deg,rgba(46,204,113,.1),rgba(46,204,113,.04));
+  border:1px solid var(--border2);border-radius:14px;
+  padding:22px 24px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin:16px 0;
+}
+.pb-left{}
+.pb-ic{font-size:28px;margin-bottom:6px}
+.pb-t{font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px}
+.pb-d{font-size:12px;color:var(--muted);line-height:1.55;max-width:500px}
+
+/* NEXT STEP CTA */
+.next-step{
+  background:var(--navy3);border:1px solid var(--border2);border-radius:12px;
+  padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  flex-wrap:wrap;margin-top:20px;cursor:pointer;transition:all .2s;
+}
+.next-step:hover{background:var(--gdim);border-color:var(--green)}
+.ns-l{font-size:12px;color:var(--muted)}
+.ns-t{font-size:13px;font-weight:700;color:var(--white);margin-top:2px}
+.ns-btn{background:var(--green);color:var(--navy);border:none;font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:9px 18px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.ns-btn:hover{background:#5de8a0}
+
+/* OBJ NAV DOTS */
+.dnav{display:flex;gap:7px;justify-content:center;padding:24px 0;border-top:1px solid var(--border);flex-wrap:wrap}
+.odot{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .22s}
+.odot:hover,.odot.a{background:var(--gdim);border-color:var(--border2);transform:scale(1.1)}
+
+/* small helpers */
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.sm{font-size:11.5px;color:var(--muted);line-height:1.65;font-weight:300}
+.tag-green{display:inline-block;background:var(--gdim);border:1px solid var(--border2);
+  color:var(--green);font-size:10px;font-weight:700;letter-spacing:.6px;
+  padding:2px 10px;border-radius:10px;text-transform:uppercase;margin:2px}
+.divider{height:1px;background:var(--border);margin:24px 0}
+
+/* AMORT SYSTEM TABLE */
+.amort-sys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:600px){.amort-sys{grid-template-columns:1fr}}
+.amort-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.amort-card.active-sys{border-color:var(--border2);background:var(--gdim)}
+.amort-card-t{font-size:13px;font-weight:700;margin-bottom:8px}
+.amort-card-sub{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--green);margin-bottom:10px}
+.amort-card-d{font-size:12px;color:var(--muted);line-height:1.65}
+.amort-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.amort-row:last-child{border-bottom:none}
+.amort-row-l{font-size:11px;color:var(--muted)}
+.amort-row-v{font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="home" class="view active">
+  <nav class="nav">
+    <div class="nav-logo" onclick="goHome()">
+      <svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="7" fill="rgba(46,204,113,.1)" stroke="rgba(46,204,113,.3)" stroke-width="1"/>
+      <path d="M6 26L12 10l5 10 4-6 7 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 14l4-5" stroke="#2ecc71" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M21 14l6 2" stroke="#2ecc71" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div><div class="nav-logo-t">ARKO</div><div class="nav-logo-s">Consultoria Financeira</div></div>
+    </div>
+  </nav>
+  <div class="w">
+    <div class="home-hero">
+      <div class="eyebrow"><i></i>Consultoria Financeira para Médicos</div>
+      <h1 class="hero-h">Guia <em>Interativo</em> de<br>Objetivos</h1>
+      <div class="gline"></div>
+      <p class="hero-sub">Selecione um objetivo para seguir o roteiro passo a passo — com exemplos reais, ferramentas e argumentos para conduzir a conversa.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">+600</div><div class="stat-l">Médicos</div></div>
+      <div class="stat"><div class="stat-n">R$50M+</div><div class="stat-l">Sob custódia</div></div>
+      <div class="stat"><div class="stat-n">NPS 93</div><div class="stat-l">Satisfação</div></div>
+    </div>
+    <div class="sec-label">Pilares da consultoria</div>
+    <div class="pills">
+      <div class="pill"><span class="d"></span>Controle de Fluxo de Caixa</div>
+      <div class="pill"><span class="d"></span>Blindagem Patrimonial</div>
+      <div class="pill"><span class="d"></span>Planejamento de Aposentadoria</div>
+      <div class="pill"><span class="d"></span>Investimentos</div>
+      <div class="pill"><span class="d"></span>Expansão Patrimonial</div>
+      <div class="pill"><span class="d"></span>Acompanhamento Contínuo</div>
+    </div>
+    <div class="sh"><h2>Escolha um Objetivo</h2><div class="sh-c">9 objetivos</div></div>
+    <div class="og">
+      <div class="oc" onclick="open_('aposentadoria')"><div class="oc-top"><div class="oc-icon">🏖️</div><div class="oc-arr">→</div></div><div><div class="oc-t">Aposentadoria &amp; Independência</div><div class="oc-s">Liberdade financeira, renda passiva e juros compostos</div></div><div class="oc-tags"><div class="ot">Renda Passiva</div><div class="ot">Aportes</div><div class="ot">Tempo</div></div></div>
+      <div class="oc" onclick="open_('investimento')"><div class="oc-top"><div class="oc-icon">📈</div><div class="oc-arr">→</div></div><div><div class="oc-t">Investimento</div><div class="oc-s">Tripé: liquidez, rentabilidade e segurança</div></div><div class="oc-tags"><div class="ot">Liquidez</div><div class="ot">Rentabilidade</div><div class="ot">Segurança</div></div></div>
+      <div class="oc" onclick="open_('viagens')"><div class="oc-top"><div class="oc-icon">✈️</div><div class="oc-arr">→</div></div><div><div class="oc-t">Viagens</div><div class="oc-s">Milhas estratégicas e planejamento financeiro</div></div><div class="oc-tags"><div class="ot">Milhas</div><div class="ot">Livelo</div><div class="ot">Cartão</div></div></div>
+      <div class="oc" onclick="open_('imovel')"><div class="oc-top"><div class="oc-icon">🏠</div><div class="oc-arr">→</div></div><div><div class="oc-t">Imóvel Próprio</div><div class="oc-s">À vista, financiamento, consórcio e amortização</div></div><div class="oc-tags"><div class="ot">Financiamento</div><div class="ot">Consórcio</div><div class="ot">Amortização</div></div></div>
+      <div class="oc" onclick="open_('organizacao')"><div class="oc-top"><div class="oc-icon">📊</div><div class="oc-arr">→</div></div><div><div class="oc-t">Planejamento Financeiro</div><div class="oc-s">Software, orçamento e controle total</div></div><div class="oc-tags"><div class="ot">Software</div><div class="ot">Orçamento</div><div class="ot">Metas</div></div></div>
+      <div class="oc" onclick="open_('dividas')"><div class="oc-top"><div class="oc-icon">💳</div><div class="oc-arr">→</div></div><div><div class="oc-t">Sanar Dívidas</div><div class="oc-s">Taxa Selic, amortização vs. investimento</div></div><div class="oc-tags"><div class="ot">Selic</div><div class="ot">Amortização</div><div class="ot">Juros</div></div></div>
+      <div class="oc" onclick="open_('carro')"><div class="oc-top"><div class="oc-icon">🚗</div><div class="oc-arr">→</div></div><div><div class="oc-t">Veículo Novo</div><div class="oc-s">Formas de aquisição sem comprometer objetivos</div></div><div class="oc-tags"><div class="ot">À Vista</div><div class="ot">Financiamento</div><div class="ot">Consórcio</div></div></div>
+      <div class="oc" onclick="open_('familia')"><div class="oc-top"><div class="oc-icon">👨‍👩‍👧</div><div class="oc-arr">→</div></div><div><div class="oc-t">Estabilidade Familiar</div><div class="oc-s">Proteção, holdings e blindagem patrimonial</div></div><div class="oc-tags"><div class="ot">Holdings</div><div class="ot">Blindagem</div><div class="ot">Seguros</div></div></div>
+      <div class="oc" onclick="open_('outros')"><div class="oc-top"><div class="oc-icon">🎯</div><div class="oc-arr">→</div></div><div><div class="oc-t">Outros Objetivos</div><div class="oc-s">Planejamento 360°: contabilidade, expansão, holdings</div></div><div class="oc-tags"><div class="ot">Holdings</div><div class="ot">Contabilidade</div><div class="ot">360°</div></div></div>
+    </div>
+    <div class="proc">
+      <div class="ps"><div class="ps-n">01</div><div class="ps-l">Análise</div><div class="ps-d">Apresentação + coleta de dados do cliente</div></div>
+      <div class="ps"><div class="ps-n">02</div><div class="ps-l">Estruturação</div><div class="ps-d">Proposta + implantação no software + estratégias</div></div>
+      <div class="ps"><div class="ps-n">03</div><div class="ps-l">Consultoria</div><div class="ps-d">Reunião de apresentação + implementação</div></div>
+      <div class="ps"><div class="ps-n">04</div><div class="ps-l">Acompanhamento</div><div class="ps-d">Atualizações + acompanhamento de longo prazo</div></div>
+    </div>
+    <div class="hfooter"><div class="hft">Arko Consultoria Financeira</div><div class="hft">Planejamento 360° para médicos</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ DETAIL ═══════════════ -->
+<div id="detail" class="view">
+  <nav class="nav">
+    <div class="nav-logo" onclick="goHome()" style="cursor:pointer">
+      <svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="7" fill="rgba(46,204,113,.1)" stroke="rgba(46,204,113,.3)" stroke-width="1"/>
+      <path d="M6 26L12 10l5 10 4-6 7 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 14l4-5" stroke="#2ecc71" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M21 14l6 2" stroke="#2ecc71" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div><div class="nav-logo-t">ARKO</div><div class="nav-logo-s">Consultoria Financeira</div></div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-crumb" id="ncrumb">Objetivo</div>
+    <div class="nav-sp"></div>
+    <button class="nav-btn" onclick="goHome()">
+      <svg viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar
+    </button>
+  </nav>
+  <div class="w" id="dcont"></div>
+</div>
+
+<script>
+/* ══════════════════════════ DATA ══════════════════════════ */
+
+const D = {
+
+aposentadoria:{
+  icon:'🏖️',label:'Aposentadoria & Independência',eyebrow:'Planejamento de Longo Prazo',
+  title:'Aposentadoria &amp; <em>Independência</em>',
+  lead:'Construir uma renda passiva sólida para trabalhar por opção — não por obrigação. O roteiro abaixo guia toda a conversa, do sonho ao número.',
+  steps:[
+    {id:'sonho',label:'O Sonho'},
+    {id:'numeros',label:'Os Números'},
+    {id:'tempo',label:'O Poder do Tempo'},
+    {id:'app',label:'Plataforma'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    sonho:`
+      <div class="dsec"><div class="dsec-t">Abrir a conversa do jeito certo</div>
+      <div class="qt"><div class="qt-t">"Muita gente que converso não quer exatamente parar de trabalhar 100%. Quer trabalhar por <strong>opção</strong> — poder viajar, curtir a família, ir ao sítio no final de semana, sem ter que trabalhar igual louco no mês seguinte porque construiu uma independência financeira."</div><div class="qt-a">Sua fala de abertura</div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Perguntas guiadas — faça nessa ordem</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Com que idade você quer ter essa liberdade?</div><div class="fd">Ancore o plano com uma data. Se ele disser <em>"55 anos"</em> e tem 33 hoje, temos <strong>22 anos</strong> — tempo suficiente para construir algo robusto com aportes razoáveis.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Pensando no estilo de vida que você quer ter, qual seria uma renda passiva confortável?</div><div class="fd">O cliente precisa enxergar o número antes de qualquer cálculo. Se ele disser <em>"R$ 20.000/mês"</em>, esse é o norte de tudo.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Pergunta covarde: quanto de dinheiro investido é preciso para gerar essa renda?</div><div class="fd">Deixe ele chutar. A maioria subestima muito. Depois revele a lógica da <strong>taxa de retirada segura de 6–8% ao ano</strong>. Para R$ 20k/mês, precisamos de <em>~R$ 3 milhões</em>.</div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Pergunta ainda mais covarde: quanto precisaria investir por mês até lá?</div><div class="fd">Agora o número fica real. Mostre a conta com juros compostos. Compare esse aporte com o aluguel que ele paga ou a parcela do carro — para mostrar que é viável.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('aposentadoria','numeros')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Calcular os números reais</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    numeros:`
+      <div class="dsec"><div class="dsec-t">Calculando na prática — exemplo real</div>
+      <div class="calc">
+        <div class="calc-t">📋 Médico, 33 anos. Meta: R$ 20.000/mês passivos aos 55 anos</div>
+        <div class="calc-row"><div class="calc-l">Renda passiva desejada</div><div class="calc-v">R$ 20.000/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio necessário (taxa 8% a.a.)</div><div class="calc-v">R$ 3.000.000</div></div>
+        <div class="calc-row"><div class="calc-l">Tempo disponível</div><div class="calc-v">22 anos</div></div>
+        <div class="calc-row"><div class="calc-l">Rentabilidade real estimada (IPCA +6%)</div><div class="calc-v">~8% a.a.</div></div>
+        <div class="calc-sep">→ Aporte necessário</div>
+        <div class="calc-row"><div class="calc-l">Aporte mensal para atingir R$ 3M</div><div class="calc-v g">~R$ 3.800/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Comparativo: aluguel médio em BH</div><div class="calc-v b">R$ 3.200–4.500/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Conclusão</div><div class="calc-v g">Investir um "aluguel por mês" ≈ aposentadoria tranquila</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Se o médico quiser aposentar mais cedo (50 anos)</div>
+      <div class="calc">
+        <div class="calc-t">📋 Mesmo médico, mesma meta — mas 5 anos a menos</div>
+        <div class="calc-row"><div class="calc-l">Tempo disponível</div><div class="calc-v r">17 anos (menos 5)</div></div>
+        <div class="calc-row"><div class="calc-l">Aporte mensal necessário</div><div class="calc-v r">~R$ 6.100/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Diferença de aporte por adiantar 5 anos</div><div class="calc-v r">+R$ 2.300/mês a mais</div></div>
+        <div class="calc-row"><div class="calc-l">Ou: com mesmo aporte de R$ 3.800</div><div class="calc-v b">Aposentar com R$ 1,9M → R$ 12.700/mês passivos</div></div>
+      </div>
+      <div class="hl mt12"><div class="hl-ic">💡</div><div><div class="hl-t">Argumento-chave</div><div class="hl-d">5 anos a mais de prazo valem R$ 2.300/mês de diferença no aporte. Use isso para mostrar ao cliente que <strong>cada ano de adiamento custa caro</strong> — não como pressão, mas como clareza.</div></div></div>
+      </div>
+      <div class="next-step" onclick="goStep('aposentadoria','tempo')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Por que o tempo é mais importante que rentabilidade</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    tempo:`
+      <div class="dsec"><div class="dsec-t">A pergunta-chave da conversa</div>
+      <div class="qt"><div class="qt-t">"Qual das três coisas é mais importante para esse plano funcionar: o <strong>tempo</strong>, a <strong>rentabilidade</strong> ou o <strong>aporte</strong>?"</div><div class="qt-a">Deixe o cliente responder — depois mostre por que é o tempo</div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Demonstração visual — mudando apenas o tempo</div>
+      <div class="calc">
+        <div class="calc-t">📋 Mesmo aporte de R$ 3.000/mês, rentabilidade real 7% a.a.</div>
+        <div class="calc-row"><div class="calc-l">Começando hoje (33 anos → 55 anos = 22 anos)</div><div class="calc-v g">R$ 2.190.000</div></div>
+        <div class="calc-row"><div class="calc-l">Esperando 3 anos (36 anos → 55 anos = 19 anos)</div><div class="calc-v">R$ 1.800.000</div></div>
+        <div class="calc-row"><div class="calc-l">Esperando 5 anos (38 anos → 55 anos = 17 anos)</div><div class="calc-v r">R$ 1.555.000</div></div>
+        <div class="calc-row"><div class="calc-l">Diferença: começar hoje vs. esperar 5 anos</div><div class="calc-v r">- R$ 635.000 a menos!</div></div>
+      </div>
+      <div class="hl mt12"><div class="hl-ic">⏰</div><div><div class="hl-t">A frase que fecha o argumento do tempo</div><div class="hl-d">"Percebe que se tivesse começado aos 25, 26 anos, o aporte seria metade? Essa diferença a mais pode ser: aposentar antes, tirar mais dinheiro por mês, ou reduzir o aporte. É por isso que teríamos que ter começado isso semana passada."</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Escala de aporte — acompanha a carreira médica</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🎓</div><div class="blk-l">Residência / início de carreira</div><div class="blk-t">Aporte menor — o que couber. R$ 500–1.500/mês. O que importa é começar. Tempo compensa o aporte baixo.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏥</div><div class="blk-l">Especialista estabelecido</div><div class="blk-t">Renda cresce, aporte sobe. R$ 3.000–8.000/mês. Esse é o motor do plano. Cada aumento de renda deve ter parte direcionada ao investimento.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏢</div><div class="blk-l">Sócio de clínica / chefia</div><div class="blk-t">Aporte máximo. Redução de impostos via PJ e holding. Patrimônio em velocidade de cruzeiro rumo à meta.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏖️</div><div class="blk-l">Fase de independência</div><div class="blk-t">Patrimônio atingido. Renda passiva sustenta o estilo de vida. Trabalha por opção — não por necessidade.</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('aposentadoria','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Mostrar a plataforma ao cliente</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">A plataforma Arko — como apresentar</div>
+      <div class="hl"><div class="hl-ic">📱</div><div><div class="hl-t">Mostre o app em 20 segundos</div><div class="hl-d">Com os dados que coletamos na conversa (idade, renda passiva desejada, rentabilidade), o app calcula o montante necessário, o aporte ideal e projeta a evolução mês a mês. O cliente vê o próprio futuro financeiro na tela.</div></div></div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">🚀</div><div class="pb-t">Plataforma Arko — Simulador de Aposentadoria</div><div class="pb-d">Insira os dados do cliente ao vivo: idade, meta de renda passiva e rentabilidade esperada. Em segundos, o sistema calcula aporte mensal, projeção de patrimônio e data de independência financeira.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Acessar Plataforma</a>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Funcionalidades que o cliente vai ver</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📊</div><div class="blk-l">Simulador de Independência</div><div class="blk-t">Dado o tempo, a renda desejada e a rentabilidade real — calculamos o montante total e a escala de aporte mês a mês.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📅</div><div class="blk-l">Projeção de carreira</div><div class="blk-t">A escala de aportes é ajustada conforme os marcos da carreira médica. O plano evolui com o cliente.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🎯</div><div class="blk-l">Acompanhamento de objetivo</div><div class="blk-t">O cliente vê em tempo real quanto do caminho já foi percorrido e quanto falta para atingir a meta de independência.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🔄</div><div class="blk-l">Revisão periódica</div><div class="blk-t">A cada reunião, atualizamos os dados. Aumento de renda, mudança de objetivos, eventos de vida — tudo ajustado.</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('aposentadoria','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist de encerramento</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist — o que garantir antes de fechar</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Idade-alvo</strong> definida — o plano tem uma data concreta</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Renda passiva desejada</strong> — o número mensal que o cliente escolheu</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Patrimônio-alvo</strong> calculado e aceito pelo cliente</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Aporte mensal</strong> definido e viável dentro do orçamento atual</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Escala de aporte</strong> montada conforme projeção de carreira</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Cliente entendeu que <strong>o tempo é o fator mais crítico</strong> — cada mês de atraso tem custo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Plano <strong>inserido na plataforma</strong> com acompanhamento ativo</div></div>
+      </div></div>
+      <div class="cta-row">
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir Plataforma Arko</a>
+      </div>
+    `
+  }
+},
+
+viagens:{
+  icon:'✈️',label:'Viagens',eyebrow:'Milhas + Planejamento',
+  title:'Viagens com <em>Estratégia</em>',
+  lead:'Viajar bem não é sorte. É milha acumulada no lugar certo e dinheiro segmentado no investimento certo. Os dois juntos tornam a viagem dos sonhos inevitável.',
+  steps:[
+    {id:'diagnostico',label:'Diagnóstico'},
+    {id:'milhas',label:'Estratégia de Milhas'},
+    {id:'investimento',label:'Investimento para Viagens'},
+    {id:'app',label:'Plataforma'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    diagnostico:`
+      <div class="dsec"><div class="dsec-t">Entendendo o perfil de viagem</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Viagem dos sonhos ou viagens corriqueiras todo ano?</div><div class="fd">A resposta define a estratégia. <em>Viagem dos sonhos</em> (Europa, Japão, EUA) → foco em acumular milhas para business class. <em>Viagens frequentes</em> → foco em cashback e programas de pontos em hospedagens.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Quanto você gasta em viagens por ano?</div><div class="fd">Esse número entra no planejamento como objetivo específico. Ex.: <strong>R$ 30.000/ano</strong> → montamos uma carteira segmentada para isso.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Como você planejou suas últimas viagens?</div><div class="fd">Comprou passagem com antecedência? Planejou meses antes? Ou foi passando no cartão e pagando depois? Essa resposta revela o nível de organização financeira atual.</div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Qual cartão de crédito você usa hoje?</div><div class="fd">A maioria dos médicos usa cartão básico com 1 ponto por real. Com o cartão certo e o comportamento certo, esse número pode ser <strong>3 a 5x maior</strong> — sem gastar nada a mais.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('viagens','milhas')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Estratégia de milhas com exemplo real</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    milhas:`
+      <div class="dsec"><div class="dsec-t">Como as milhas funcionam — do zero ao voo grátis</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">💳</div><div class="blk-l">O cartão certo faz toda a diferença</div><div class="blk-t">Cartão básico: 1 ponto por real. Cartão premium (Visa Infinite / Amex Gold): até 3,5 pontos por dólar gasto. Trocar de cartão pode <strong>triplicar o acúmulo sem gastar mais nada.</strong></div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🌐</div><div class="blk-l">Portais de milhas parceiros</div><div class="blk-t">Comprar pelo portal de milhas da operadora enquanto paga com o cartão certo = <strong>acúmulo duplo</strong>. Você ganha pontos pelo portal E pelo cartão na mesma compra.</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Exemplo real — compra de R$ 15.000 no Ponto Frio via Livelo</div>
+      <div class="hl"><div class="hl-ic">🛒</div><div><div class="hl-t">Situação: médico vai trocar o equipamento do consultório — R$ 15.000</div><div class="hl-d">Em vez de comprar direto no site da loja, ele compra pelo portal <strong>Livelo</strong> durante uma promoção de <strong>5 pontos por R$ 1 gasto</strong>.</div></div></div>
+      <div class="milhas-flow">
+        <div class="mf-item"><div class="mf-val">R$15k</div><div class="mf-label">Compra no<br>Ponto Frio</div></div>
+        <div class="mf-arr">→</div>
+        <div class="mf-item"><div class="mf-val">75.000</div><div class="mf-label">Pontos Livelo<br>(5pts por R$1)</div></div>
+        <div class="mf-arr">→</div>
+        <div class="mf-item green"><div class="mf-val g">150.000</div><div class="mf-label">Milhas Smiles<br>(transferência<br>bonificada 100%)</div></div>
+        <div class="mf-arr">→</div>
+        <div class="mf-item green"><div class="mf-val g">✈️</div><div class="mf-label">Passagem BH→NYC<br>ida e volta<br>econômica</div></div>
+      </div>
+      <div class="calc mt16">
+        <div class="calc-t">📋 Resumo da operação</div>
+        <div class="calc-row"><div class="calc-l">Valor gasto (ia gastar de qualquer jeito)</div><div class="calc-v">R$ 15.000</div></div>
+        <div class="calc-row"><div class="calc-l">Pontos Livelo acumulados (5pts/R$1)</div><div class="calc-v">75.000 pts</div></div>
+        <div class="calc-row"><div class="calc-l">Transferência para Smiles com bônus 100%</div><div class="calc-v g">150.000 milhas</div></div>
+        <div class="calc-row"><div class="calc-l">Custo médio de passagem NY ida e volta (econômica)</div><div class="calc-v b">~120.000–140.000 milhas</div></div>
+        <div class="calc-row"><div class="calc-l">Valor equivalente da passagem resgatada</div><div class="calc-v g">R$ 4.500–6.000</div></div>
+        <div class="calc-row"><div class="calc-l">Custo real da passagem para o médico</div><div class="calc-v g">R$ 0 (já ia comprar o equipamento)</div></div>
+      </div>
+      <div class="wb mt12"><div class="wb-ic">⚡</div><div><div class="wb-t">Atenção: transferências bonificadas não duram para sempre</div><div class="wb-d">As promoções de bônus (50%, 100%) aparecem periodicamente. O segredo é estar com os pontos acumulados e pronto para transferir quando a promoção aparecer. Quem não acumula, perde a janela.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Outros comportamentos que geram milhas</div>
+      <div class="bg3">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📱</div><div class="blk-l">Troca de celular</div><div class="blk-t">iPhone de R$ 9.000 no portal Livelo com 3x pontos = 27.000 pts (+ pontos do cartão). Comportamento que já ia acontecer.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏥</div><div class="blk-l">Equipamentos médicos</div><div class="blk-t">Compras grandes para o consultório/clínica direcionadas pelo portal certo = milhares de milhas em uma única compra.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🛍️</div><div class="blk-l">Supermercado e farmácia</div><div class="blk-t">Gastos do dia a dia no cartão certo acumulam 1.500–3.000 pts/mês sem nenhum esforço extra.</div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('viagens','investimento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Criar uma "carteira de viagens" nos investimentos</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    investimento:`
+      <div class="dsec"><div class="dsec-t">Estratégia de investimento para viagens</div>
+      <div class="hl"><div class="hl-ic">💰</div><div><div class="hl-t">Por que criar um objetivo de "viagens" nos investimentos?</div><div class="hl-d">Sem planejamento, a viagem vai no cartão e vira dívida. Com planejamento, o dinheiro cresce com rendimento real, a passagem foi paga com milhas, e na hora de viajar há reserva para hospedagem e passeios — sem culpa e sem impacto nos outros objetivos.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Exemplo prático — viagem à Europa em 18 meses</div>
+      <div class="calc">
+        <div class="calc-t">📋 Meta: viagem de casal para Europa — 15 dias</div>
+        <div class="calc-row"><div class="calc-l">Estimativa total sem milhas (2 passagens + hotel + passeios)</div><div class="calc-v">R$ 38.000</div></div>
+        <div class="calc-row"><div class="calc-l">Passagens resgatadas com milhas acumuladas</div><div class="calc-v g">R$ 0 (180.000 milhas usadas)</div></div>
+        <div class="calc-row"><div class="calc-l">Custo real (hotel + passeios + alimentação)</div><div class="calc-v">R$ 22.000</div></div>
+        <div class="calc-sep">→ Planejamento do investimento</div>
+        <div class="calc-row"><div class="calc-l">Prazo de acumulação</div><div class="calc-v">18 meses</div></div>
+        <div class="calc-row"><div class="calc-l">Aporte mensal necessário</div><div class="calc-v g">~R$ 1.180/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Rendimento no período (CDB 12% a.a.)</div><div class="calc-v g">+R$ 1.860 de rendimento</div></div>
+        <div class="calc-row"><div class="calc-l">Custo efetivo da viagem vs. improviso no cartão</div><div class="calc-v g">Economia de R$ 4.200+ em juros do cartão</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Como segmentar — o tripé aplicado às viagens</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📅</div><div class="blk-l">Viagem em menos de 1 ano</div><div class="blk-t">CDB liquidez diária ou Tesouro Selic. Alta liquidez, sem risco de mercado. O dinheiro precisa estar disponível na data da viagem.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🗓️</div><div class="blk-l">Viagem em 1–3 anos</div><div class="blk-t">CDB pré-fixado com vencimento na data-alvo ou LCI/LCA. Maior rentabilidade com prazo definido e sem IR (LCI/LCA).</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('viagens','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Mostrar na plataforma</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Criando o objetivo de viagem na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">🌍</div><div class="pb-t">Objetivo "Viagem Europa" — ao vivo na plataforma</div><div class="pb-d">Mostre ao cliente como criar o objetivo com nome, valor, prazo e aporte mensal. O progresso aparece em tempo real. Ele vê a viagem se tornando realidade mês a mês.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir Plataforma</a>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">O que o cliente vê no app</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🎯</div><div class="blk-l">Meta de Viagem</div><div class="blk-t">Nome da viagem, valor necessário, prazo e percentual concluído. O cliente vê a barra de progresso crescer todo mês.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📊</div><div class="blk-l">Projeção de chegada</div><div class="blk-t">Se mantiver o aporte, quando o objetivo será atingido. Se aumentar o aporte, quanto antes chegará. Simples e visual.</div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('viagens','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de viagens estratégicas</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Perfil de viagem definido</strong> — frequente vs. viagem dos sonhos</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Cartão auditado</strong> — pontos por real comparados; troca se necessário</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Portais de milhas ativados</strong> — Livelo, Esfera, Smiles Shop</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Próximas compras grandes</strong> mapeadas para serem feitas via portal</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Objetivo de viagem criado</strong> na plataforma com aporte e prazo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Cliente entendeu a lógica das <strong>transferências bonificadas</strong></div></div>
+      </div></div>
+      <div class="cta-row">
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Criar objetivo de viagem na plataforma</a>
+      </div>
+    `
+  }
+},
+
+imovel:{
+  icon:'🏠',label:'Imóvel Próprio',eyebrow:'Aquisição Imobiliária',
+  title:'Comprar o <em>Imóvel</em> do Jeito Certo',
+  lead:'A compra de um imóvel é a maior decisão financeira de muita gente. Entender cada modalidade — com os números reais — evita erros de R$ 300.000 ou mais.',
+  steps:[
+    {id:'sonho',label:'O Sonho'},
+    {id:'avista',label:'À Vista'},
+    {id:'financiamento',label:'Financiamento'},
+    {id:'consorcio',label:'Consórcio'},
+    {id:'amort',label:'Amortização'},
+    {id:'comparativo',label:'Comparativo'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    sonho:`
+      <div class="dsec"><div class="dsec-t">Fazendo o cliente sonhar — antes dos números</div>
+      <div class="qt"><div class="qt-t">"Antes de falar de qualquer número, me conta: qual seria esse imóvel? Casa ou apartamento? Cobertura? Em qual bairro? Quantos quartos? Como você imagina a sua vida nesse lugar?"</div><div class="qt-a">Deixe ele descrever o imóvel em detalhes — isso cria conexão emocional com o objetivo</div></div>
+      <div class="flow mt12">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Qual é o imóvel dos sonhos?</div><div class="fd">Casa, apartamento ou cobertura? Qual localização? Quantos m²? Lazer? Essa descrição define o valor-alvo do planejamento.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Qual valor você estima?</div><div class="fd">Mesmo que seja uma estimativa, ter o número ancora a conversa. Nos exemplos abaixo usaremos <em>R$ 1.000.000</em> — valor realista para um apartamento de médico em capital.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Em quanto tempo você gostaria de estar morando nele?</div><div class="fd">2 anos? 5 anos? Imediatamente? O prazo determina qual modalidade faz mais sentido.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('imovel','avista')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Modalidade 1: Compra à Vista</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    avista:`
+      <div class="dsec"><div class="dsec-t">Compra à Vista — a melhor opção quando possível</div>
+      <div class="calc">
+        <div class="calc-t">📋 Imóvel de R$ 1.000.000 comprado à vista</div>
+        <div class="calc-row"><div class="calc-l">Valor de tabela</div><div class="calc-v">R$ 1.000.000</div></div>
+        <div class="calc-row"><div class="calc-l">Desconto médio na negociação à vista (8–15%)</div><div class="calc-v g">- R$ 80.000 a R$ 150.000</div></div>
+        <div class="calc-row"><div class="calc-l">Valor efetivamente pago</div><div class="calc-v g">R$ 850.000–920.000</div></div>
+        <div class="calc-row"><div class="calc-l">Custo de cartório e ITBI (~4%)</div><div class="calc-v">+ R$ 34.000–36.800</div></div>
+        <div class="calc-row"><div class="calc-l">Custo total real</div><div class="calc-v b">~R$ 884.000–957.000</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Vantagens e pontos de atenção</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">✅</div><div class="blk-l">Vantagens</div><div class="blk-t">Sem juros. Desconto real na negociação. Menor burocracia. Poder de barganha máximo. Sem comprometimento de renda mensal por 20–30 anos.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⚠️</div><div class="blk-l">Pontos de atenção</div><div class="blk-t">Não imobilizar capital de emergência ou de aposentadoria. Calcular a oportunidade de custo: esse dinheiro investido a 10% a.a. durante 20 anos valeria R$ 6,7M.</div></div>
+      </div>
+      </div>
+      <div class="hl"><div class="hl-ic">💡</div><div><div class="hl-t">Estratégia: poupança acelerada para comprar à vista</div><div class="hl-d">Se o cliente não tem o dinheiro agora, montar uma carteira de médio prazo com aporte mensal definido. Em 5 anos investindo R$ 14.000/mês com retorno de 10% a.a., acumula ~R$ 1.080.000 — e compra à vista com desconto.</div></div></div>
+      <div class="next-step" onclick="goStep('imovel','financiamento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Modalidade 2: Financiamento — os números reais</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    financiamento:`
+      <div class="dsec"><div class="dsec-t">Financiamento — o que ninguém mostra na hora da compra</div>
+      <div class="wb"><div class="wb-ic">🚨</div><div><div class="wb-t">Pergunta obrigatória: você já chegou a simular um financiamento?</div><div class="wb-d">A maioria dos clientes nunca viu o custo real. Antes de mostrar o comparativo abaixo, deixe o cliente chutar quanto paga de juros no total. A resposta vai surpreendê-lo.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Exemplo real — financiamento de R$ 1.000.000 em 30 anos</div>
+      <div class="calc">
+        <div class="calc-t">📋 Financiamento: R$ 1.000.000, taxa 12% a.a. (1% a.m.), 360 meses — Sistema Price</div>
+        <div class="calc-row"><div class="calc-l">Valor financiado</div><div class="calc-v">R$ 1.000.000</div></div>
+        <div class="calc-row"><div class="calc-l">Taxa de juros</div><div class="calc-v r">12% a.a. / 1% a.m.</div></div>
+        <div class="calc-row"><div class="calc-l">Prazo</div><div class="calc-v">360 meses (30 anos)</div></div>
+        <div class="calc-row"><div class="calc-l">Parcela mensal (Price)</div><div class="calc-v r">~R$ 10.286/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Total pago em 30 anos</div><div class="calc-v r">R$ 3.703.000</div></div>
+        <div class="calc-row"><div class="calc-l">Juros totais pagos</div><div class="calc-v r">R$ 2.703.000 — quase 3x o imóvel!</div></div>
+        <div class="calc-row"><div class="calc-l">Custo médio por mês considerando tudo</div><div class="calc-v r">R$ 10.286 + IPTU + condomínio + manutenção</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Comparativo: financiar vs. investir a entrada</div>
+      <div class="calc">
+        <div class="calc-t">📋 E se o médico investir a entrada de R$ 200.000 + R$ 5.000/mês por 20 anos?</div>
+        <div class="calc-row"><div class="calc-l">Entrada disponível</div><div class="calc-v">R$ 200.000</div></div>
+        <div class="calc-row"><div class="calc-l">Aporte mensal adicional</div><div class="calc-v">R$ 5.000/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Rentabilidade estimada (IPCA +6% = ~12% a.a.)</div><div class="calc-v">12% a.a.</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio após 20 anos investindo</div><div class="calc-v g">~R$ 5.500.000</div></div>
+        <div class="calc-row"><div class="calc-l">Total pago no financiamento em 20 anos (sem amortizar)</div><div class="calc-v r">~R$ 2.470.000</div></div>
+        <div class="calc-row"><div class="calc-l">Diferença de patrimônio líquido</div><div class="calc-v g">Cenário investimento: +R$ 3.000.000 a mais</div></div>
+      </div>
+      <div class="hl mt12"><div class="hl-ic">⚖️</div><div><div class="hl-t">Mas isso não significa que financiar é sempre errado</div><div class="hl-d">Para muitos médicos, ter o imóvel agora tem um valor emocional e familiar que justifica. O que não pode acontecer é tomar a decisão sem ver os números. Nosso papel é garantir que a decisão seja consciente e que o plano de amortização esteja estruturado.</div></div></div>
+      <div class="next-step" onclick="goStep('imovel','consorcio')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Modalidade 3: Consórcio</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    consorcio:`
+      <div class="dsec"><div class="dsec-t">Consórcio — o que é e como funciona</div>
+      <div class="qt"><div class="qt-t">"Como você entende consórcio? Você já pensou em usar essa modalidade?"</div><div class="qt-a">Ouça a resposta antes de explicar — a maioria tem uma visão distorcida</div></div>
+      <div class="hl mt12"><div class="hl-ic">🤝</div><div><div class="hl-t">O consórcio é uma poupança coletiva</div><div class="hl-d">Um grupo de pessoas se reúne e paga uma parcela mensal. Todo mês, alguém do grupo é contemplado (por sorteio ou lance) e recebe a carta de crédito para comprar o imóvel. Ao final do prazo, todos foram contemplados.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Exemplo real — consórcio de R$ 1.000.000</div>
+      <div class="calc">
+        <div class="calc-t">📋 Consórcio imobiliário: carta de R$ 1.000.000, prazo 200 meses</div>
+        <div class="calc-row"><div class="calc-l">Carta de crédito</div><div class="calc-v">R$ 1.000.000</div></div>
+        <div class="calc-row"><div class="calc-l">Taxa de administração total (tipicamente 15–18%)</div><div class="calc-v r">~R$ 160.000</div></div>
+        <div class="calc-row"><div class="calc-l">Parcela mensal aproximada (sem lance)</div><div class="calc-v">~R$ 5.800/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Total pago ao final do prazo</div><div class="calc-v b">~R$ 1.160.000</div></div>
+        <div class="calc-row"><div class="calc-l">Total pago em financiamento equivalente (12% a.a.)</div><div class="calc-v r">~R$ 3.700.000</div></div>
+        <div class="calc-row"><div class="calc-l">Economia real vs. financiamento</div><div class="calc-v g">R$ 2.540.000 a menos!</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">A estratégia do lance</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🎯</div><div class="blk-l">Lance Livre</div><div class="blk-t">Você oferece um percentual do valor da carta para ser contemplado antecipadamente. Quem der o maior lance ganha a contemplação. Médico com reserva de R$ 200k pode usar como lance para antecipar em anos a contemplação.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📈</div><div class="blk-l">Lance Embutido</div><div class="blk-t">O lance é descontado da própria carta de crédito. Ex.: carta de R$ 1M, lance de R$ 200k embutido → você recebe R$ 800k mas usa para um imóvel de até R$ 800k. Sem precisar ter o dinheiro.</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Quando o consórcio faz mais sentido</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">✅</div><div class="blk-l">Use consórcio quando...</div><div class="blk-t">Não tem urgência de morar no imóvel agora. Quer construir disciplina de poupança. Quer evitar juros altos. Vai investir o que sobra da diferença entre a parcela do consórcio e o que seria a parcela do financiamento.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⚠️</div><div class="blk-l">Cuidado com o consórcio quando...</div><div class="blk-t">Precisa do imóvel em uma data específica. Não tem reserva para dar lance e dependeria apenas de sorteio. Ou quando a administradora tem histórico ruim.</div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('imovel','amort')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Amortização — como abater o financiamento de forma inteligente</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    amort:`
+      <div class="dsec"><div class="dsec-t">Amortização — a arma secreta do financiamento</div>
+      <div class="hl"><div class="hl-ic">⚡</div><div><div class="hl-t">Amortizar é a decisão mais rentável que existe no financiamento</div><div class="hl-d">Cada R$ 1.000 amortizado em um financiamento de 12% a.a. economiza mais de R$ 3.000 em juros ao longo do prazo. Nenhum investimento conservador garante esse retorno.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">SAC vs. Price — os dois sistemas de amortização</div>
+      <div class="amort-sys">
+        <div class="amort-card active-sys">
+          <div class="amort-card-sub">Sistema SAC</div>
+          <div class="amort-card-t">Amortização Constante</div>
+          <div class="amort-card-d">A amortização do principal é fixa todo mês. Os juros caem progressivamente. Parcelas começam mais altas mas diminuem com o tempo. <strong>Paga menos juros no total.</strong></div>
+          <div class="divider"></div>
+          <div class="amort-row"><div class="amort-row-l">Parcela inicial</div><div class="amort-row-v" style="color:var(--warn)">Mais alta</div></div>
+          <div class="amort-row"><div class="amort-row-l">Evolução da parcela</div><div class="amort-row-v" style="color:var(--green)">Cai todo mês</div></div>
+          <div class="amort-row"><div class="amort-row-l">Juros totais</div><div class="amort-row-v" style="color:var(--green)">Menor</div></div>
+          <div class="amort-row"><div class="amort-row-l">Recomendação</div><div class="amort-row-v" style="color:var(--green)">Preferido para quem quer pagar menos</div></div>
+        </div>
+        <div class="amort-card">
+          <div class="amort-card-sub">Sistema Price</div>
+          <div class="amort-card-t">Parcelas Fixas</div>
+          <div class="amort-card-d">Parcela fixa do começo ao fim. No início, quase tudo é juro e pouco é amortização. O principal cai devagar no início.</div>
+          <div class="divider"></div>
+          <div class="amort-row"><div class="amort-row-l">Parcela inicial</div><div class="amort-row-v" style="color:var(--green)">Mais baixa</div></div>
+          <div class="amort-row"><div class="amort-row-l">Evolução da parcela</div><div class="amort-row-v">Fixa</div></div>
+          <div class="amort-row"><div class="amort-row-l">Juros totais</div><div class="amort-row-v" style="color:var(--warn)">Maior</div></div>
+          <div class="amort-row"><div class="amort-row-l">Recomendação</div><div class="amort-row-v">Melhor para previsibilidade de caixa</div></div>
+        </div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Amortizar prazo ou parcela?</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📅</div><div class="blk-l">Amortizar prazo (recomendado)</div><div class="blk-t">Mantém a parcela igual mas encurta o financiamento. Exemplo: R$ 50.000 amortizados reduzem o prazo em 4–5 anos em um financiamento de R$ 1M a 12% a.a. Economiza centenas de milhares em juros.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">💸</div><div class="blk-l">Amortizar parcela</div><div class="blk-t">Reduz o valor das próximas parcelas mas mantém o prazo. Melhor para quem precisa de alívio imediato no fluxo de caixa mensal.</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Simulador de amortização — calcule ao vivo</div>
+      <div class="amort-banner">
+        <div class="ab-left"><div class="ab-t">🔢 Simulador de Amortização Arko</div><div class="ab-d">Insira o saldo devedor, taxa, prazo restante e o valor a amortizar. O simulador mostra exatamente quanto o cliente economizará em juros e quantos meses encurtará o financiamento.</div></div>
+        <a href="https://amortizacao.arkoapp.com/" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir Simulador</a>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('imovel','comparativo')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Comparativo final das 3 modalidades</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    comparativo:`
+      <div class="dsec"><div class="dsec-t">Comparativo completo — imóvel de R$ 1.000.000</div>
+      <div class="ctable">
+        <div class="crow h4 header"><div class="cc">Modalidade</div><div class="cc">Acesso ao imóvel</div><div class="cc">Custo total</div><div class="cc">Melhor para quem...</div></div>
+        <div class="crow h4"><div class="cc" style="font-weight:700">💵 À Vista</div><div class="cc pro">Imediato, com desconto</div><div class="cc pro">~R$ 900.000 (com desconto)</div><div class="cc">Tem o capital acumulado e não quer comprometer fluxo mensal</div></div>
+        <div class="crow h4"><div class="cc" style="font-weight:700">🏦 Financiamento 30a 12%</div><div class="cc pro">Imediato</div><div class="cc con">~R$ 3.700.000 (quase 4x!)</div><div class="cc">Precisa do imóvel agora e tem renda alta e estável para suportar parcela</div></div>
+        <div class="crow h4"><div class="cc" style="font-weight:700">🤝 Consórcio 200 meses</div><div class="cc warn">Incerto (sorteio / lance)</div><div class="cc b">~R$ 1.160.000 (só taxa adm.)</div><div class="cc">Não tem urgência, quer fugir dos juros e tem disciplina de poupança</div></div>
+      </div>
+      <div class="hl mt16"><div class="hl-ic">🎯</div><div><div class="hl-t">Nosso papel — evitar a decisão errada</div><div class="hl-d">O cliente não pode assinar um financiamento de R$ 3,7 milhões achando que está pagando R$ 1 milhão. Nosso papel é mostrar esses números antes da decisão, propor o melhor caminho e estruturar o plano de amortização caso o financiamento seja a escolha.</div></div></div>
+      </div>
+      <div class="cta-row">
+        <a href="https://amortizacao.arkoapp.com/" target="_blank" class="cta warn-btn">🔢 Simulador de Amortização</a>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta outline">📊 Criar Objetivo de Imóvel na Plataforma</a>
+      </div>
+      <div class="next-step" onclick="goStep('imovel','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de aquisição de imóvel</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Imóvel dos sonhos descrito</strong> — localização, valor, prazo desejado</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>3 modalidades apresentadas</strong> com os números reais do cliente</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Custo total do financiamento</strong> mostrado — cliente sabe quanto paga de juros</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Sistema SAC ou Price</strong> definido conforme perfil do cliente</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Plano de amortização</strong> estruturado (simulador usado ao vivo)</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Objetivo de imóvel</strong> criado na plataforma com aporte mensal</div></div>
+      </div></div>
+      <div class="cta-row">
+        <a href="https://amortizacao.arkoapp.com/" target="_blank" class="cta">🔢 Simulador de Amortização</a>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta outline">Plataforma Arko</a>
+      </div>
+    `
+  }
+},
+
+investimento:{
+  icon:'📈',label:'Investimento',eyebrow:'Estratégia de Alocação',
+  title:'<em>Investimento</em> Inteligente',
+  lead:'Investir bem não é escolher o produto de maior rentabilidade. É entender o tripé e alocar cada real no ativo certo, para o objetivo certo, no prazo certo.',
+  steps:[
+    {id:'tripe',label:'O Tripé'},
+    {id:'segmentacao',label:'Segmentação'},
+    {id:'app',label:'Plataforma'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    tripe:`
+      <div class="dsec"><div class="dsec-t">O tripé de qualquer investimento</div>
+      <div class="tripod">
+        <div class="tri"><div class="tri-ic">💧</div><div class="tri-n">Liquidez</div><div class="tri-d">Velocidade de acesso ao dinheiro. Alta liquidez = disponível amanhã. Essencial para reserva de emergência.</div></div>
+        <div class="tri"><div class="tri-ic">📊</div><div class="tri-n">Rentabilidade</div><div class="tri-d">Retorno gerado ao longo do tempo. Quanto maior o prazo aceito e o risco tolerado, maior o potencial.</div></div>
+        <div class="tri"><div class="tri-ic">🛡️</div><div class="tri-n">Segurança</div><div class="tri-d">Proteção do capital. FGC, Tesouro Direto, rating do emissor — cada ativo tem um nível de proteção diferente.</div></div>
+      </div>
+      <div class="hl mt16"><div class="hl-ic">🏋️</div><div><div class="hl-t">A analogia da academia</div><div class="hl-d">"Conseguir ser gigantesco, sequinho e natural ao mesmo tempo? Não existe — quem é gigante e seco usa alguma coisa extra. O mesmo vale para investimento: não tem como maximizar os três pilares ao mesmo tempo. Todo produto equilibra o tripé de forma diferente."</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Consequência prática: você precisa de mais de um investimento</div>
+      <div class="wb"><div class="wb-ic">⚠️</div><div><div class="wb-t">Por que não deixar tudo no mesmo bolo?</div><div class="wb-d">Quem deixa tudo em liquidez diária perde rentabilidade. Quem coloca tudo em renda variável fica sem acesso em emergências. Quem só tem renda fixa longa pode perder oportunidades. A segmentação resolve esse problema.</div></div></div>
+      </div>
+      <div class="next-step" onclick="goStep('investimento','segmentacao')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Como segmentar os investimentos por objetivo</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    segmentacao:`
+      <div class="dsec"><div class="dsec-t">Segmentação por camadas — cada real no lugar certo</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reserva de Emergência — máxima liquidez + segurança</div><div class="fd">Mínimo 3–6 meses de despesas. Tesouro Selic ou CDB liquidez diária de banco grande. <em>Rentabilidade é secundária aqui.</em> O que importa é estar disponível amanhã cedo se precisar.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Objetivos de Curto Prazo (até 2 anos)</div><div class="fd">Viagem do ano que vem, carro em 18 meses, reforma. CDB pré-fixado com vencimento na data-alvo, LCI/LCA. <strong>Liquidez média, rentabilidade boa, sem risco de mercado.</strong></div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Objetivos de Médio Prazo (2–7 anos)</div><div class="fd">Imóvel em 5 anos, expansão do consultório. Debentures incentivadas, CRI, CRA, Fundos Imobiliários. <strong>Rentabilidade mais alta, liquidez menor, isento de IR.</strong></div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Aposentadoria / Longo Prazo (7+ anos)</div><div class="fd">VGBL, fundo multimercado, renda variável progressiva. <strong>Rentabilidade maximizada — o tempo trabalha a favor.</strong> Aqui aceita-se volatilidade porque há prazo para se recuperar.</div></div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">O papel do consultor na seleção de ativos</div>
+      <div class="hl"><div class="hl-ic">🎯</div><div><div class="hl-t">Para isso existe o assessor</div><div class="hl-d">Após entender os objetivos do cliente e segmentar o dinheiro por prazo, o assessor identifica o melhor ativo específico para cada camada. Existe um universo de opções em cada nível — escolher bem faz diferença de centenas de milhares de reais ao longo dos anos.</div></div></div>
+      </div>
+      <div class="next-step" onclick="goStep('investimento','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Mostrar a plataforma</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Visualizando a carteira na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">📊</div><div class="pb-t">Carteira segmentada na Plataforma Arko</div><div class="pb-d">Mostre ao cliente como os investimentos aparecem segmentados por objetivo na plataforma. Ele vê de forma visual quanto está em cada camada — emergência, curto, médio e longo prazo — e quanto falta para cada meta.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir Plataforma</a>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('investimento','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de investimentos</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Cliente entende o <strong>tripé</strong> — não existe maximizar os três ao mesmo tempo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Reserva de emergência</strong> existente e no produto certo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Cada objetivo tem um <strong>prazo e produto adequado</strong></div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Carteira segmentada e <strong>visível na plataforma</strong></div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Revisão periódica</strong> agendada conforme mudanças de vida</div></div>
+      </div></div>
+      <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Abrir Plataforma Arko</a></div>
+    `
+  }
+},
+
+organizacao:{
+  icon:'📊',label:'Planejamento Financeiro',eyebrow:'Controle de Fluxo de Caixa',
+  title:'<em>Organização</em> Financeira Total',
+  lead:'Saber exatamente quanto entra, quanto sai e para onde vai cada real é a base de qualquer planejamento. Em 20 segundos a plataforma mostra a fotografia financeira completa.',
+  steps:[
+    {id:'software',label:'O Software'},
+    {id:'abas',label:'As Abas'},
+    {id:'orcamento',label:'Orçamento'},
+    {id:'app',label:'Demonstração'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    software:`
+      <div class="dsec"><div class="dsec-t">A sincronização automática</div>
+      <div class="hl"><div class="hl-ic">🔗</div><div><div class="hl-t">Conecte as contas e em 2 minutos temos tudo</div><div class="hl-d">O software sincroniza contas bancárias e cartões automaticamente via Open Finance. Todas as transações aparecem organizadas por data, tipo e valor — sem precisar digitar nada.</div></div></div>
+      <div class="plat-banner mt12">
+        <div class="pb-left"><div class="pb-ic">📱</div><div class="pb-t">Plataforma Arko — Organização Financeira</div><div class="pb-d">Mostre ao vivo como a sincronização funciona. Em 20 segundos o cliente vê toda a vida financeira dele na tela.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Ver Plataforma</a>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('organizacao','abas')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ As 4 abas do software</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    abas:`
+      <div class="dsec"><div class="dsec-t">As 4 abas do software — o que mostrar em cada uma</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Aba Movimentações</div><div class="fd">Cada transação: <strong>descrição, data, destino, forma de pagamento.</strong> Mostre como categorizar: gastos recorrentes são identificados automaticamente; os avulsos, em 2 cliques. "Um segundo, dois cliques e meio — categorizado."</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Aba Metas</div><div class="fd">Visualize o gasto por categoria: casa, família, saúde, lazer, fixos, variáveis. <strong>Quanto já foi e quanto falta no mês.</strong> Inclui dívidas e financiamentos em andamento.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Aba Orçamento</div><div class="fd"><strong>Atual:</strong> o que o cliente já faz. <strong>Sugerido:</strong> onde podemos enxugar. Exemplo clássico: assinaturas que o médico paga mas esqueceu que tem — Globoplay, Duolingo, app de academia que não vai.</div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Aba Objetivos</div><div class="fd">Acompanhar em tempo real o progresso de cada meta: aposentadoria, viagem, imóvel, reserva. <strong>O cliente sabe exatamente onde está em relação a onde quer chegar.</strong></div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('organizacao','orcamento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ A fotografia financeira — Orçamento em detalhes</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    orcamento:`
+      <div class="dsec"><div class="dsec-t">A fotografia financeira — o que o orçamento revela</div>
+      <div class="calc">
+        <div class="calc-t">📋 Em 20 segundos com o software sabemos:</div>
+        <div class="calc-row"><div class="calc-l">Quanto entra por mês (todas as fontes)</div><div class="calc-v g">✓ Visível e categorizado</div></div>
+        <div class="calc-row"><div class="calc-l">Quanto sai e para onde</div><div class="calc-v g">✓ Por categoria, ao centavo</div></div>
+        <div class="calc-row"><div class="calc-l">Quanto sobra para investir</div><div class="calc-v g">✓ Calculado automaticamente</div></div>
+        <div class="calc-row"><div class="calc-l">Onde estão os desperdícios</div><div class="calc-v g">✓ Identificados e quantificados</div></div>
+        <div class="calc-row"><div class="calc-l">Como está cada objetivo</div><div class="calc-v g">✓ Progresso em tempo real</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Divisão de papéis — quem faz o quê</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">👨‍💼</div><div class="blk-l">O Consultor faz</div><div class="blk-t">Configura categorias, define metas, estrutura o orçamento sugerido, segmenta investimentos e interpreta os dados para criar estratégias. <strong>O médico não precisa entender de finanças para isso.</strong></div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">👨‍⚕️</div><div class="blk-l">O Cliente faz</div><div class="blk-t">Apenas categoriza os gastos avulsos (2 cliques) e mantém-se dentro das regras definidas. <strong>Simples, rápido — feito para quem não tem tempo.</strong></div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('organizacao','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Demonstração ao vivo</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Mostre ao vivo — o impacto visual é tudo</div>
+      <div class="hl"><div class="hl-ic">🎯</div><div><div class="hl-t">A demonstração em 20 segundos que fecha qualquer dúvida</div><div class="hl-d">Abra o app com os dados do cliente (ou um exemplo), mostre a aba de movimentações, depois o orçamento atual vs. sugerido, depois um objetivo de aposentadoria. Em 20 segundos o cliente entende o valor da plataforma melhor do que qualquer explicação verbal.</div></div></div>
+      <div class="plat-banner mt16">
+        <div class="pb-left"><div class="pb-ic">📊</div><div class="pb-t">Demonstração ao Vivo — Plataforma Arko</div><div class="pb-d">Abra agora e mostre: movimentações → orçamento atual → orçamento sugerido → objetivos com progresso. O cliente vê o próprio futuro financeiro organizado.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir ao Vivo</a>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('organizacao','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de organização financeira</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Contas sincronizadas</strong> — banco e cartões conectados</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Categorias configuradas</strong> conforme realidade do cliente</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Orçamento sugerido</strong> apresentado — cliente viu onde estão os desperdícios</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Objetivos inseridos</strong> na plataforma com aportes definidos</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Cliente sabe que <strong>precisa apenas categorizar</strong> — o resto é com o consultor</div></div>
+      </div></div>
+      <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Acessar Plataforma Arko</a></div>
+    `
+  }
+},
+
+dividas:{
+  icon:'💳',label:'Sanar Dívidas',eyebrow:'Estratégia de Quitação',
+  title:'Sanar <em>Dívidas</em> com Inteligência',
+  lead:'Ter dívida não é sempre ruim — depende do custo. A lógica da Selic define quando amortizar, quando investir, e como montar o plano de quitação mais eficiente.',
+  steps:[
+    {id:'mapa',label:'Mapeamento'},
+    {id:'selic',label:'A Lógica da Selic'},
+    {id:'metodos',label:'Métodos de Quitação'},
+    {id:'app',label:'Plataforma'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    mapa:`
+      <div class="dsec"><div class="dsec-t">Mapeamento completo das dívidas</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Quais são todas as dívidas?</div><div class="fd">Cartão de crédito, cheque especial, empréstimo pessoal, financiamento de carro, financiamento imobiliário, parcelamento sem juros, dívidas com familiares. <strong>Tudo entra na lista.</strong></div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Para cada dívida: qual a taxa de juros?</div><div class="fd">Essa é a informação mais importante — não o saldo. Uma dívida de R$ 20.000 a 15% a.m. (cartão rotativo) é muito mais urgente do que R$ 200.000 a 0,9% a.m. (financiamento imobiliário).</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Qual o prazo restante?</div><div class="fd">Dívidas de curto prazo vs. longo prazo mudam completamente a estratégia. Um parcelamento de 3 meses sem juros não é prioridade de quitação.</div></div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('dividas','selic')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ A lógica da Selic — quando amortizar e quando investir</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    selic:`
+      <div class="dsec"><div class="dsec-t">Entendendo a Selic</div>
+      <div class="hl"><div class="hl-ic">🧭</div><div><div class="hl-t">A Selic é a referência de tudo</div><div class="hl-d">A Taxa Selic é a taxa básica de juros do Brasil. Ela define o piso de retorno dos investimentos conservadores e o contexto para avaliar qualquer dívida. Com Selic a 13,75%, qualquer investimento conservador rende ~14% a.a. — essa é a referência para comparar com os juros das dívidas.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">A decisão: amortizar ou investir?</div>
+      <div class="sc2">
+        <div class="sc-card bad"><div class="sc-em">🚨</div><div class="sc-c bad">Juros da dívida muito acima da Selic</div><div class="sc-d">Ex.: cartão de crédito (15% a.m. = 435% a.a.), cheque especial (8% a.m.), empréstimo pessoal (5% a.m.). <strong>Prioridade absoluta: quitar primeiro.</strong> Nenhum investimento rende isso.</div></div>
+        <div class="sc-card good"><div class="sc-em">💡</div><div class="sc-c good">Juros próximos ou abaixo da Selic</div><div class="sc-d">Ex.: financiamento imobiliário (0,9–1% a.m. = ~12% a.a.) quando Selic está em 14%. Pode ser mais interessante investir o dinheiro extra e deixar o financiamento correr normalmente.</div></div>
+      </div>
+      <div class="calc mt16">
+        <div class="calc-t">📋 Exemplo real — médico com R$ 30.000 sobrando no mês</div>
+        <div class="calc-row"><div class="calc-l">Cartão de crédito rotativo — R$ 12.000 a 15% a.m.</div><div class="calc-v r">Quitar IMEDIATAMENTE (435% a.a.)</div></div>
+        <div class="calc-row"><div class="calc-l">Empréstimo pessoal — R$ 40.000 a 3,5% a.m.</div><div class="calc-v r">Quitar em seguida (51% a.a.)</div></div>
+        <div class="calc-row"><div class="calc-l">Financiamento carro — R$ 60.000 a 1,5% a.m.</div><div class="calc-v b">Avaliar (19,5% a.a. vs. Selic)</div></div>
+        <div class="calc-row"><div class="calc-l">Financiamento imóvel — R$ 400.000 a 0,9% a.m.</div><div class="calc-v g">Investir o excedente (12% a.a. &lt; Selic)</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('dividas','metodos')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Métodos de quitação</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    metodos:`
+      <div class="dsec"><div class="dsec-t">Dois métodos — um racional, um psicológico</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⚡</div><div class="blk-l">Método Avalanche (matemático)</div><div class="blk-t">Pagar o mínimo de todas as dívidas e concentrar o dinheiro extra na <strong>maior taxa de juros</strong>. Matematicamente é o mais eficiente — minimiza o total pago em juros. Ideal para quem é disciplinado e focado em resultado.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⛄</div><div class="blk-l">Método Bola de Neve (psicológico)</div><div class="blk-t">Pagar o mínimo de todas e concentrar o extra na <strong>menor dívida em valor</strong>. Gera vitórias rápidas e motivação. Cada dívida quitada libera a parcela para atacar a próxima. Funciona muito bem para quem precisa de motivação.</div></div>
+      </div>
+      <div class="qt mt16"><div class="qt-t">"Eu, particularmente, detesto a sensação de estar devendo algo. Essa questão psicológica não pode ser ignorada — para alguns clientes, a paz mental de eliminar uma dívida vale mais do que a diferença matemática."</div><div class="qt-a">Abordagem Arko — o fator emocional importa</div></div>
+      </div>
+      <div class="next-step" onclick="goStep('dividas','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Registrar na plataforma</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Registrando as dívidas na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">💳</div><div class="pb-t">Mapa de Dívidas na Plataforma Arko</div><div class="pb-d">Cadastre cada dívida com saldo, taxa e prazo. O software mostra o plano de quitação, calcula quanto de juros serão economizados com cada amortização extra e projeta a data de quitar tudo.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Registrar Dívidas</a>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('dividas','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de gestão de dívidas</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Todas as dívidas mapeadas</strong> com saldo, taxa e prazo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Comparação com a Selic</strong> — cliente entende quando vale quitar vs. investir</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Ordem de quitação definida</strong> — avalanche ou bola de neve</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Reserva de emergência preservada</strong> — nunca zerar o caixa para quitar dívida</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Plano registrado na plataforma</strong> com meta de quitação por data</div></div>
+      </div></div>
+      <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Plataforma Arko</a></div>
+    `
+  }
+},
+
+carro:{
+  icon:'🚗',label:'Veículo Novo',eyebrow:'Aquisição de Veículo',
+  title:'Comprar o <em>Carro</em> Certo',
+  lead:'Um veículo deprecia. A estratégia certa garante que essa compra não comprometa nenhum dos objetivos financeiros mais importantes.',
+  steps:[
+    {id:'objetivo',label:'O Objetivo'},
+    {id:'formas',label:'Formas de Compra'},
+    {id:'estrategia',label:'Estratégia'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    objetivo:`
+      <div class="dsec"><div class="dsec-t">Entendendo o objetivo</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Qual carro e por quê?</div><div class="fd">Modelo, valor estimado, necessidade real vs. desejo de upgrade. Ambos são válidos — mas a estratégia muda. Um Corolla de R$ 180k para trabalho é diferente de um BMW série 3 de R$ 320k por status.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Em quanto tempo você quer ter o carro?</div><div class="fd">Urgência (3 meses) vs. planejamento (2 anos) define completamente a modalidade ideal.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Qual é o custo total de ter esse carro?</div><div class="fd">IPVA (~4% do valor), seguro (~2–4%), manutenção, combustível. Um carro de R$ 300k custa ~R$ 3.500/mês só em custos fixos, antes de combustível.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('carro','formas')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ As formas de compra</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    formas:`
+      <div class="dsec"><div class="dsec-t">Comparativo — carro de R$ 200.000</div>
+      <div class="ctable">
+        <div class="crow h3 header"><div class="cc">Modalidade</div><div class="cc">Vantagem</div><div class="cc">Desvantagem</div></div>
+        <div class="crow h3"><div class="cc" style="font-weight:700">💵 À Vista</div><div class="cc pro">Desconto 5–12% na concessionária. Sem juros. Menor custo total.</div><div class="cc con">Imobiliza capital. Calcule a oportunidade de custo antes.</div></div>
+        <div class="crow h3"><div class="cc" style="font-weight:700">🏦 Financiamento 60 meses 1,5% a.m.</div><div class="cc pro">Acesso imediato. Preserva capital.</div><div class="cc con">R$ 200k vira ~R$ 297k no total. Parcela de ~R$ 4.950/mês. Taxa de carros usados pode passar de 2% a.m.</div></div>
+        <div class="crow h3"><div class="cc" style="font-weight:700">🤝 Consórcio</div><div class="cc pro">Sem juros. Taxa adm. ~15%. Total pago ~R$ 230k.</div><div class="cc con">Prazo de contemplação incerto. Pode levar 1–4 anos sem dar lance.</div></div>
+      </div>
+      <div class="calc mt16">
+        <div class="calc-t">📋 Financiamento de R$ 200.000 — 60 meses a 1,5% a.m.</div>
+        <div class="calc-row"><div class="calc-l">Parcela mensal</div><div class="calc-v r">~R$ 4.950/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Total pago em 5 anos</div><div class="calc-v r">R$ 297.000</div></div>
+        <div class="calc-row"><div class="calc-l">Juros pagos</div><div class="calc-v r">R$ 97.000 (48% do valor do carro)</div></div>
+        <div class="calc-row"><div class="calc-l">Valor do carro depreciado após 5 anos (~40%)</div><div class="calc-v r">~R$ 120.000</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('carro','estrategia')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Estratégia recomendada</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    estrategia:`
+      <div class="dsec"><div class="dsec-t">Estratégia: poupança direcionada para compra à vista</div>
+      <div class="hl"><div class="hl-ic">🎯</div><div><div class="hl-t">A melhor estratégia para a maioria dos médicos</div><div class="hl-d">Criar um objetivo de "carro" na plataforma com aporte mensal definido. O dinheiro cresce com rendimento real. Na data planejada, compra à vista com desconto — economizando os juros do financiamento e ainda recebendo desconto na negociação.</div></div></div>
+      <div class="calc mt16">
+        <div class="calc-t">📋 Carro de R$ 200.000 em 24 meses — poupança direcionada</div>
+        <div class="calc-row"><div class="calc-l">Aporte mensal necessário</div><div class="calc-v g">~R$ 7.800/mês</div></div>
+        <div class="calc-row"><div class="calc-l">Rendimento em 24 meses (CDB 12% a.a.)</div><div class="calc-v g">+R$ 11.000</div></div>
+        <div class="calc-row"><div class="calc-l">Desconto à vista na concessionária (~8%)</div><div class="calc-v g">-R$ 16.000</div></div>
+        <div class="calc-row"><div class="calc-l">Custo total efetivo</div><div class="calc-v g">~R$ 173.000</div></div>
+        <div class="calc-row"><div class="calc-l">Economia vs. financiamento 60 meses</div><div class="calc-v g">R$ 124.000 a menos!</div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Registrar na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">🚗</div><div class="pb-t">Objetivo "Carro" na Plataforma Arko</div><div class="pb-d">Crie o objetivo com modelo, valor, prazo e aporte. O cliente vê o progresso mês a mês e chega na data da compra sem dívida.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Criar Objetivo</a>
+      </div></div>
+      <div class="next-step" onclick="goStep('carro','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de aquisição de veículo</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Veículo definido</strong> com valor e prazo desejado</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Custo total calculado</strong> incluindo IPVA, seguro, manutenção e combustível</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>3 modalidades comparadas</strong> com os números reais</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Objetivo criado na plataforma</strong> com aporte e prazo</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Compra do carro <strong>não compromete</strong> aposentadoria nem outros objetivos</div></div>
+      </div></div>
+      <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Plataforma Arko</a></div>
+    `
+  }
+},
+
+familia:{
+  icon:'👨‍👩‍👧',label:'Estabilidade Familiar',eyebrow:'Proteção & Blindagem',
+  title:'<em>Estabilidade</em> Familiar',
+  lead:'Estabilidade familiar não é um sentimento vago — é uma estrutura construída conscientemente com investimento, proteção patrimonial e planejamento.',
+  steps:[
+    {id:'diagnostico',label:'Diagnóstico'},
+    {id:'blindagem',label:'Blindagem'},
+    {id:'holdings',label:'Holdings'},
+    {id:'app',label:'Plataforma'},
+    {id:'checklist',label:'Checklist'},
+  ],
+  content:{
+    diagnostico:`
+      <div class="dsec"><div class="dsec-t">O que é estabilidade para você?</div>
+      <div class="qt"><div class="qt-t">"Antes de propor qualquer solução, preciso entender o que estabilidade familiar significa para você especificamente. É ter a faculdade dos filhos garantida? É não depender de um único hospital? É proteger o patrimônio de processos? É ter renda mesmo se ficar doente por 6 meses?"</div><div class="qt-a">Ouça antes de propor — cada médico tem uma definição diferente</div></div>
+      <div class="flow mt12">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Qual é o maior risco para a sua renda hoje?</div><div class="fd">Dependência de um único plantão? Hospital que pode cortar o contrato? Saúde frágil? Processos? Identificar o risco principal direciona a proteção mais urgente.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Se você ficasse 6 meses sem trabalhar, o que aconteceria?</div><div class="fd">A maioria dos médicos não tem resposta tranquila para essa pergunta. Ela abre a conversa sobre reserva de emergência, seguro de renda e planejamento de proteção.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('familia','blindagem')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Blindagem pessoal e patrimonial</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    blindagem:`
+      <div class="dsec"><div class="dsec-t">Blindagem em 4 camadas</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reserva de Emergência Familiar</div><div class="fd">6–12 meses de despesas da família (não só do médico). Se o médico parar de ganhar amanhã, a família funciona normalmente por um ano enquanto uma solução é encontrada.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Seguro de Vida com Cobertura por Invalidez</div><div class="fd">Um médico de 38 anos que ganha R$ 50.000/mês e vai trabalhar até os 60 tem um capital humano de ~R$ 13.200.000. O seguro protege esse valor para a família se ele falecer ou ficar inválido permanentemente.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Seguro de Renda por Incapacidade Temporária</div><div class="fd">Paga uma renda mensal se o médico ficar incapacitado temporariamente (cirurgia, acidente, doença grave). Cobre o período até a recuperação.</div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Responsabilidade Civil Médica</div><div class="fd">Cobre indenizações por processos de erro médico. Médico sem esse seguro coloca o patrimônio pessoal em risco direto a cada procedimento realizado.</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('familia','holdings')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Holdings e proteção patrimonial avançada</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    holdings:`
+      <div class="dsec"><div class="dsec-t">Holdings — por que todo médico com patrimônio precisa avaliar</div>
+      <div class="hl"><div class="hl-ic">🏢</div><div><div class="hl-t">O que é uma holding familiar?</div><div class="hl-d">Uma empresa (Ltda. ou S.A.) que detém os bens e investimentos da família. O médico não possui os bens diretamente — a holding possui. Isso cria uma barreira legal entre o patrimônio pessoal e os riscos profissionais.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Os 3 principais benefícios</div>
+      <div class="bg3">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🛡️</div><div class="blk-l">Proteção contra processos</div><div class="blk-t">Um processo por erro médico não pode alcançar imóveis, investimentos e outros bens que estão no nome da holding — apenas os bens em nome pessoal.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📉</div><div class="blk-l">Redução tributária</div><div class="blk-t">Rendimentos de aluguéis e dividendos dentro da holding pagam menos imposto do que na pessoa física. Economia real de 10–15% sobre esses rendimentos.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏛️</div><div class="blk-l">Sucessão simplificada</div><div class="blk-t">Transferir cotas da holding aos herdeiros em vida elimina o inventário — economiza meses de processo e até 8% de ITCMD que seria pago.</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('familia','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Plataforma e acompanhamento</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Organização familiar na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">👨‍👩‍👧</div><div class="pb-t">Visão familiar na Plataforma Arko</div><div class="pb-d">Mostre ao cliente como a plataforma organiza o patrimônio familiar — investimentos, objetivos dos filhos (faculdade, intercâmbio), reserva de emergência e metas de longo prazo — tudo em um só lugar.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Ver Plataforma</a>
+      </div>
+      </div>
+      <div class="hl"><div class="hl-ic">✅</div><div><div class="hl-t">Estabilidade é a consequência do plano</div><div class="hl-d">Com controle financeiro via software, investimentos segmentados, seguros adequados e blindagem patrimonial estruturada — a estabilidade familiar não é um desejo vago. Ela é a consequência previsível de um plano bem executado.</div></div></div>
+      <div class="next-step" onclick="goStep('familia','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    checklist:`
+      <div class="dsec"><div class="dsec-t">Checklist de estabilidade familiar</div>
+      <div class="cl">
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Reserva de emergência familiar</strong> — 6–12 meses de despesas da família</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Seguro de vida e invalidez</strong> compatível com capital humano do médico</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Responsabilidade civil médica</strong> ativa e adequada ao tipo de procedimento</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Análise de holding</strong> — verificar se o patrimônio atual justifica a estrutura</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Planejamento sucessório básico</strong> — beneficiários definidos em previdência</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Patrimônio familiar <strong>visível e organizado</strong> na plataforma</div></div>
+      </div></div>
+      <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Plataforma Arko</a></div>
+    `
+  }
+},
+
+outros:{
+  icon:'🎯',label:'Outros Objetivos — 360°',eyebrow:'Planejamento 360°',
+  title:'Planejamento <em>360°</em>',
+  lead:'A Arko não cuida apenas de investimentos. O ecossistema completo cobre cada dimensão financeira da vida de um médico — de contabilidade a holdings, de expansão a acompanhamento contínuo.',
+  steps:[
+    {id:'holdings',label:'Holdings'},
+    {id:'contabilidade',label:'Contabilidade'},
+    {id:'expansao',label:'Expansão Patrimonial'},
+    {id:'acompanhamento',label:'Acompanhamento'},
+    {id:'app',label:'Plataforma'},
+  ],
+  content:{
+    holdings:`
+      <div class="dsec"><div class="dsec-t">Holdings — estruturação avançada do patrimônio</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Holding Patrimonial</div><div class="fd">Concentra imóveis, investimentos e bens da família. Protege contra processos, simplifica inventário e reduz carga tributária sobre aluguéis e dividendos.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">PJ Médica bem estruturada</div><div class="fd">Médico como PJ com pró-labore otimizado pode reduzir a carga tributária de 27,5% (pessoa física) para 15–20% efetivo. Estrutura incorreta pode custar dezenas de milhares por ano.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Combinando holding + PJ médica</div><div class="fd">A PJ médica opera os serviços. A holding recebe dividendos da PJ e administra o patrimônio. Resultado: menor imposto na entrada (PJ) e proteção patrimonial na saída (holding).</div></div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('outros','contabilidade')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Contabilidade integrada</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    contabilidade:`
+      <div class="dsec"><div class="dsec-t">Contabilidade integrada à vida financeira pessoal</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📋</div><div class="blk-l">IRPF otimizado</div><div class="blk-t">Declaração de imposto de renda com todas as deduções levantadas. Despesas médicas, previdência privada (PGBL), dependentes — cada R$ 1 de dedução economiza até R$ 0,27 de imposto.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏥</div><div class="blk-l">PJ médica bem estruturada</div><div class="blk-t">Regime tributário correto, pró-labore otimizado, distribuição de dividendos isenta — a diferença entre uma PJ bem e mal estruturada pode ser R$ 50.000–150.000/ano para um médico de alta renda.</div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('outros','expansao')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Expansão patrimonial</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    expansao:`
+      <div class="dsec"><div class="dsec-t">Expansão patrimonial — depois da base consolidada</div>
+      <div class="hl"><div class="hl-ic">🚀</div><div><div class="hl-t">Quando pensar em expansão?</div><div class="hl-d">Após reserva de emergência constituída, plano de aposentadoria em curso e dívidas caras quitadas — aí faz sentido pensar em crescimento acelerado: imóveis para renda, renda variável, investimentos internacionais.</div></div></div>
+      <div class="bg3 mt16">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏢</div><div class="blk-l">Imóveis para Renda</div><div class="blk-t">Imóvel comercial ou FII gerando aluguel. Complementa a renda passiva da aposentadoria com um ativo de renda real.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🌎</div><div class="blk-l">Diversificação Internacional</div><div class="blk-t">ETFs globais, conta no exterior. Protege contra risco Brasil, diversifica em dólar e acessa os maiores mercados do mundo.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📈</div><div class="blk-l">Renda Variável Progressiva</div><div class="blk-t">À medida que o patrimônio cresce e o prazo da aposentadoria aumenta, aumentar gradualmente a exposição a renda variável para turbinar a rentabilidade.</div></div>
+      </div></div>
+      <div class="next-step" onclick="goStep('outros','acompanhamento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Acompanhamento contínuo</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    acompanhamento:`
+      <div class="dsec"><div class="dsec-t">Acompanhamento de longo prazo — o que diferencia a Arko</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reuniões periódicas de revisão</div><div class="fd">Check-ins regulares para revisar progresso, ajustar aportes conforme renda muda, rebalancear carteira e atualizar objetivos. O plano não é engessado — evolui com a vida.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Resposta a eventos de vida</div><div class="fd">Casamento, filhos, mudança de cidade, novo emprego, abertura de clínica — cada evento exige revisão do plano. A Arko acompanha essas transições ao vivo.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Consultoria em decisões grandes</div><div class="fd">Antes de comprar um imóvel, assinar um consórcio, fazer um investimento grande ou mudar de emprego — o cliente tem um parceiro especializado para avaliar o impacto financeiro.</div></div></div>
+      </div>
+      <div class="qt mt12"><div class="qt-t">"Victor Cunha é médico e especialista em finanças. A equipe Arko entende a jornada de residente para especialista para sócio de clínica. Fala a mesma língua que o cliente."</div><div class="qt-a">O diferencial Arko</div></div>
+      </div>
+      <div class="next-step" onclick="goStep('outros','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Plataforma</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Tudo integrado na plataforma</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">🎯</div><div class="pb-t">Plataforma Arko — Visão 360°</div><div class="pb-d">Aposentadoria, imóvel, viagem, carro, holding, organização financeira — tudo visível em um só lugar. O cliente acompanha cada objetivo em tempo real e o consultor enxerga oportunidades de ajuste continuamente.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Acessar Plataforma</a>
+      </div>
+      </div>
+    `
+  }
+}
+
+}; // end D
+
+/* ══════════ NAV LOGIC ══════════ */
+const emojis={aposentadoria:'🏖️',investimento:'📈',viagens:'✈️',imovel:'🏠',organizacao:'📊',dividas:'💳',carro:'🚗',familia:'👨‍👩‍👧',outros:'🎯'};
+const order=['aposentadoria','investimento','viagens','imovel','organizacao','dividas','carro','familia','outros'];
+let CUR=null,CUR_STEP=null;
+
+function goHome(){
+  document.getElementById('home').classList.add('active');
+  document.getElementById('detail').classList.remove('active');
+  window.scrollTo(0,0);CUR=null;CUR_STEP=null;
+}
+
+function open_(key){
+  CUR=key;const obj=D[key];
+  CUR_STEP=obj.steps[0].id;
+  document.getElementById('ncrumb').innerHTML=`Objetivos → <b>${obj.label}</b>`;
+  render();
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('detail').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goStep(key,stepId){
+  CUR=key;CUR_STEP=stepId;render();window.scrollTo(0,0);
+}
+
+function render(){
+  const obj=D[CUR];
+  const dots=order.map(k=>`<div class="odot${k===CUR?' a':''}" onclick="open_('${k}')" title="${D[k].label}">${emojis[k]}</div>`).join('');
+  const snav=obj.steps.map((s,i)=>`
+    <span class="snav-item${s.id===CUR_STEP?' active':''}" onclick="goStep('${CUR}','${s.id}')">
+      <span class="snav-num">${i+1}</span>${s.label}
+    </span>
+    ${i<obj.steps.length-1?'<span class="snav-arr">›</span>':''}
+  `).join('');
+
+  const stepIdx=obj.steps.findIndex(s=>s.id===CUR_STEP);
+  const nextStep=stepIdx<obj.steps.length-1?obj.steps[stepIdx+1]:null;
+
+  document.getElementById('dcont').innerHTML=`
+    <div class="dh">
+      <div>
+        <div class="d-ey">${obj.eyebrow}</div>
+        <h1 class="d-title">${obj.title}</h1>
+        <p class="d-lead">${obj.lead}</p>
+      </div>
+      <div class="d-badge"><div class="d-badge-ic">${obj.icon}</div><div class="d-badge-l">${obj.eyebrow}</div></div>
+    </div>
+    <div class="step-nav">${snav}</div>
+    <div class="step-body active">${obj.content[CUR_STEP]||'<p>Em breve.</p>'}</div>
+    <div class="dnav">
+      <div style="font-size:9.5px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;width:100%;text-align:center;margin-bottom:6px">Navegar entre objetivos</div>
+      ${dots}
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
