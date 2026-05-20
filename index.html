@@ -412,8 +412,8 @@ body{font-family:'Montserrat',sans-serif;background:var(--navy);color:var(--whit
       <div class="oc" onclick="open_('organizacao')"><div class="oc-top"><div class="oc-icon">📊</div><div class="oc-arr">→</div></div><div><div class="oc-t">Planejamento Financeiro</div><div class="oc-s">Software, orçamento e controle total</div></div><div class="oc-tags"><div class="ot">Software</div><div class="ot">Orçamento</div><div class="ot">Metas</div></div></div>
       <div class="oc" onclick="open_('dividas')"><div class="oc-top"><div class="oc-icon">💳</div><div class="oc-arr">→</div></div><div><div class="oc-t">Sanar Dívidas</div><div class="oc-s">Taxa Selic, amortização vs. investimento</div></div><div class="oc-tags"><div class="ot">Selic</div><div class="ot">Amortização</div><div class="ot">Juros</div></div></div>
       <div class="oc" onclick="open_('carro')"><div class="oc-top"><div class="oc-icon">🚗</div><div class="oc-arr">→</div></div><div><div class="oc-t">Veículo Novo</div><div class="oc-s">Formas de aquisição sem comprometer objetivos</div></div><div class="oc-tags"><div class="ot">À Vista</div><div class="ot">Financiamento</div><div class="ot">Consórcio</div></div></div>
-      <div class="oc" onclick="open_('familia')"><div class="oc-top"><div class="oc-icon">👨‍👩‍👧</div><div class="oc-arr">→</div></div><div><div class="oc-t">Estabilidade Familiar</div><div class="oc-s">Proteção, holdings e blindagem patrimonial</div></div><div class="oc-tags"><div class="ot">Holdings</div><div class="ot">Blindagem</div><div class="ot">Seguros</div></div></div>
-      <div class="oc" onclick="open_('outros')"><div class="oc-top"><div class="oc-icon">🎯</div><div class="oc-arr">→</div></div><div><div class="oc-t">Outros Objetivos</div><div class="oc-s">Planejamento 360°: contabilidade, expansão, holdings</div></div><div class="oc-tags"><div class="ot">Holdings</div><div class="ot">Contabilidade</div><div class="ot">360°</div></div></div>
+      <div class="oc" onclick="open_('familia')"><div class="oc-top"><div class="oc-icon">👨‍👩‍👧</div><div class="oc-arr">→</div></div><div><div class="oc-t">Estabilidade Familiar</div><div class="oc-s">Organização financeira + investimento como base da estabilidade</div></div><div class="oc-tags"><div class="ot">Organização</div><div class="ot">Investimento</div><div class="ot">Reserva</div></div></div>
+      <div class="oc" onclick="open_('outros')"><div class="oc-top"><div class="oc-icon">🎯</div><div class="oc-arr">→</div></div><div><div class="oc-t">Blindagens &amp; Holdings</div><div class="oc-s">Proteção jurídica, tributária e patrimonial avançada</div></div><div class="oc-tags"><div class="ot">Holdings</div><div class="ot">Blindagem</div><div class="ot">PJ Médica</div></div></div>
     </div>
     <div class="proc">
       <div class="ps"><div class="ps-n">01</div><div class="ps-l">Análise</div><div class="ps-d">Apresentação + coleta de dados do cliente</div></div>
@@ -469,7 +469,7 @@ aposentadoria:{
       </div>
       <div class="dsec"><div class="dsec-t">Perguntas guiadas — faça nessa ordem</div>
       <div class="flow">
-        <div class="fstep"><div class="fn">1</div><div><div class="ft">Com que idade você quer ter essa liberdade?</div><div class="fd">Ancore o plano com uma data. Se ele disser <em>"55 anos"</em> e tem 33 hoje, temos <strong>22 anos</strong> — tempo suficiente para construir algo robusto com aportes razoáveis.</div></div></div>
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Com que idade você quer ter essa liberdade?</div><div class="fd">Ancore o plano com uma data. Se ele disser <em>"60 anos"</em> e tem 34 hoje, temos <strong>26 anos</strong> — tempo mais que suficiente para construir algo sólido com aportes progressivos e crescentes.</div></div></div>
         <div class="fstep"><div class="fn">2</div><div><div class="ft">Pensando no estilo de vida que você quer ter, qual seria uma renda passiva confortável?</div><div class="fd">O cliente precisa enxergar o número antes de qualquer cálculo. Se ele disser <em>"R$ 20.000/mês"</em>, esse é o norte de tudo.</div></div></div>
         <div class="fstep"><div class="fn">3</div><div><div class="ft">Pergunta covarde: quanto de dinheiro investido é preciso para gerar essa renda?</div><div class="fd">Deixe ele chutar. A maioria subestima muito. Depois revele a lógica da <strong>taxa de retirada segura de 6–8% ao ano</strong>. Para R$ 20k/mês, precisamos de <em>~R$ 3 milhões</em>.</div></div></div>
         <div class="fstep"><div class="fn">4</div><div><div class="ft">Pergunta ainda mais covarde: quanto precisaria investir por mês até lá?</div><div class="fd">Agora o número fica real. Mostre a conta com juros compostos. Compare esse aporte com o aluguel que ele paga ou a parcela do carro — para mostrar que é viável.</div></div></div>
@@ -477,28 +477,37 @@ aposentadoria:{
       <div class="next-step" onclick="goStep('aposentadoria','numeros')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Calcular os números reais</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     numeros:`
-      <div class="dsec"><div class="dsec-t">Calculando na prática — exemplo real</div>
+      <div class="dsec"><div class="dsec-t">Os parâmetros do plano — estabeleça com o cliente</div>
       <div class="calc">
-        <div class="calc-t">📋 Médico, 33 anos. Meta: R$ 20.000/mês passivos aos 55 anos</div>
+        <div class="calc-t">📋 Premissas: Médico, 34 anos. Meta: R$ 20.000/mês passivos aos 60 anos</div>
         <div class="calc-row"><div class="calc-l">Renda passiva desejada</div><div class="calc-v">R$ 20.000/mês</div></div>
-        <div class="calc-row"><div class="calc-l">Patrimônio necessário (taxa 8% a.a.)</div><div class="calc-v">R$ 3.000.000</div></div>
-        <div class="calc-row"><div class="calc-l">Tempo disponível</div><div class="calc-v">22 anos</div></div>
-        <div class="calc-row"><div class="calc-l">Rentabilidade real estimada (IPCA +6%)</div><div class="calc-v">~8% a.a.</div></div>
-        <div class="calc-sep">→ Aporte necessário</div>
-        <div class="calc-row"><div class="calc-l">Aporte mensal para atingir R$ 3M</div><div class="calc-v g">~R$ 3.800/mês</div></div>
-        <div class="calc-row"><div class="calc-l">Comparativo: aluguel médio em BH</div><div class="calc-v b">R$ 3.200–4.500/mês</div></div>
-        <div class="calc-row"><div class="calc-l">Conclusão</div><div class="calc-v g">Investir um "aluguel por mês" ≈ aposentadoria tranquila</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio necessário (retirada sustentável de 6,5% a.a.)</div><div class="calc-v">R$ 3.692.000</div></div>
+        <div class="calc-row"><div class="calc-l">Tempo disponível</div><div class="calc-v">26 anos</div></div>
+        <div class="calc-row"><div class="calc-l">Rentabilidade real (12% a.a. bruto − 5,5% inflação)</div><div class="calc-v b">6,5% a.a. real</div></div>
       </div>
       </div>
-      <div class="dsec"><div class="dsec-t">Se o médico quiser aposentar mais cedo (50 anos)</div>
-      <div class="calc">
-        <div class="calc-t">📋 Mesmo médico, mesma meta — mas 5 anos a menos</div>
-        <div class="calc-row"><div class="calc-l">Tempo disponível</div><div class="calc-v r">17 anos (menos 5)</div></div>
-        <div class="calc-row"><div class="calc-l">Aporte mensal necessário</div><div class="calc-v r">~R$ 6.100/mês</div></div>
-        <div class="calc-row"><div class="calc-l">Diferença de aporte por adiantar 5 anos</div><div class="calc-v r">+R$ 2.300/mês a mais</div></div>
-        <div class="calc-row"><div class="calc-l">Ou: com mesmo aporte de R$ 3.800</div><div class="calc-v b">Aposentar com R$ 1,9M → R$ 12.700/mês passivos</div></div>
+      <div class="dsec"><div class="dsec-t">A escala de aporte — crescendo com a carreira</div>
+      <div class="hl"><div class="hl-ic">📈</div><div><div class="hl-t">O aporte não precisa ser fixo — ele evolui com a renda do médico</div><div class="hl-d">O segredo está em começar mesmo com aporte menor e ir aumentando conforme a carreira cresce. Com rentabilidade real de 6,5% a.a., cada fase contribui de forma poderosa para o resultado final.</div></div></div>
+      <div class="calc mt12">
+        <div class="calc-t">📋 Projeção com aportes progressivos — rentabilidade real 6,5% a.a.</div>
+        <div class="calc-sep">Fase 1 — Anos 1 e 2 (aporte R$ 3.000/mês)</div>
+        <div class="calc-row"><div class="calc-l">Patrimônio acumulado ao fim do ano 1</div><div class="calc-v">~R$ 37.300</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio acumulado ao fim do ano 2</div><div class="calc-v">~R$ 78.900</div></div>
+        <div class="calc-sep">Fase 2 — Ano 3 (aporte R$ 4.000/mês)</div>
+        <div class="calc-row"><div class="calc-l">Patrimônio acumulado ao fim do ano 3</div><div class="calc-v">~R$ 135.500</div></div>
+        <div class="calc-sep">Fase 3 — Anos 4 a 20 (aporte R$ 5.000/mês)</div>
+        <div class="calc-row"><div class="calc-l">Patrimônio ao fim do ano 10</div><div class="calc-v b">~R$ 780.000</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio ao fim do ano 20</div><div class="calc-v b">~R$ 2.490.000</div></div>
+        <div class="calc-sep">Fase 4 — Anos 21 a 26 (aporte R$ 5.500/mês)</div>
+        <div class="calc-row"><div class="calc-l">Patrimônio ao fim do ano 26 (aos 60 anos)</div><div class="calc-v g">~R$ 3.720.000 ✓ Meta atingida!</div></div>
+        <div class="calc-row"><div class="calc-l">Renda passiva mensal gerada (6,5% a.a.)</div><div class="calc-v g">~R$ 20.150/mês</div></div>
       </div>
-      <div class="hl mt12"><div class="hl-ic">💡</div><div><div class="hl-t">Argumento-chave</div><div class="hl-d">5 anos a mais de prazo valem R$ 2.300/mês de diferença no aporte. Use isso para mostrar ao cliente que <strong>cada ano de adiamento custa caro</strong> — não como pressão, mas como clareza.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Como apresentar os aportes ao cliente</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">💡</div><div class="blk-l">Começa pequeno, mas começa hoje</div><div class="blk-t">R$ 3.000/mês nos primeiros 2 anos é o equivalente a um jantar por semana a menos. O que importa é <strong>colocar o plano em movimento</strong> — a inércia de começar é o maior inimigo.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏥</div><div class="blk-l">Aporte cresce com a especialidade</div><div class="blk-t">À medida que a carreira médica avança — especialidade definida, clínica estabelecida — a renda cresce e o aporte acompanha. Dos R$ 3.000 iniciais para R$ 5.500 finais, o patrimônio explode nos últimos anos.</div></div>
+      </div>
       </div>
       <div class="next-step" onclick="goStep('aposentadoria','tempo')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Por que o tempo é mais importante que rentabilidade</div></div><button class="ns-btn">Avançar →</button></div>
     `,
@@ -506,15 +515,16 @@ aposentadoria:{
       <div class="dsec"><div class="dsec-t">A pergunta-chave da conversa</div>
       <div class="qt"><div class="qt-t">"Qual das três coisas é mais importante para esse plano funcionar: o <strong>tempo</strong>, a <strong>rentabilidade</strong> ou o <strong>aporte</strong>?"</div><div class="qt-a">Deixe o cliente responder — depois mostre por que é o tempo</div></div>
       </div>
-      <div class="dsec"><div class="dsec-t">Demonstração visual — mudando apenas o tempo</div>
+      <div class="dsec"><div class="dsec-t">Demonstração visual — mudando apenas o tempo (rentabilidade real 6,5% a.a.)</div>
       <div class="calc">
-        <div class="calc-t">📋 Mesmo aporte de R$ 3.000/mês, rentabilidade real 7% a.a.</div>
-        <div class="calc-row"><div class="calc-l">Começando hoje (33 anos → 55 anos = 22 anos)</div><div class="calc-v g">R$ 2.190.000</div></div>
-        <div class="calc-row"><div class="calc-l">Esperando 3 anos (36 anos → 55 anos = 19 anos)</div><div class="calc-v">R$ 1.800.000</div></div>
-        <div class="calc-row"><div class="calc-l">Esperando 5 anos (38 anos → 55 anos = 17 anos)</div><div class="calc-v r">R$ 1.555.000</div></div>
-        <div class="calc-row"><div class="calc-l">Diferença: começar hoje vs. esperar 5 anos</div><div class="calc-v r">- R$ 635.000 a menos!</div></div>
+        <div class="calc-t">📋 Aporte fixo de R$ 5.000/mês — quanto vale cada ano que passa?</div>
+        <div class="calc-row"><div class="calc-l">Começando hoje (34 anos → 60 anos = 26 anos)</div><div class="calc-v g">~R$ 3.360.000</div></div>
+        <div class="calc-row"><div class="calc-l">Esperando 3 anos (37 anos → 60 anos = 23 anos)</div><div class="calc-v">~R$ 2.780.000</div></div>
+        <div class="calc-row"><div class="calc-l">Esperando 5 anos (39 anos → 60 anos = 21 anos)</div><div class="calc-v r">~R$ 2.400.000</div></div>
+        <div class="calc-row"><div class="calc-l">Diferença: começar hoje vs. esperar 5 anos</div><div class="calc-v r">− R$ 960.000 a menos!</div></div>
+        <div class="calc-row"><div class="calc-l">Renda passiva perdida por esperar 5 anos</div><div class="calc-v r">− R$ 5.200/mês para sempre</div></div>
       </div>
-      <div class="hl mt12"><div class="hl-ic">⏰</div><div><div class="hl-t">A frase que fecha o argumento do tempo</div><div class="hl-d">"Percebe que se tivesse começado aos 25, 26 anos, o aporte seria metade? Essa diferença a mais pode ser: aposentar antes, tirar mais dinheiro por mês, ou reduzir o aporte. É por isso que teríamos que ter começado isso semana passada."</div></div></div>
+      <div class="hl mt12"><div class="hl-ic">⏰</div><div><div class="hl-t">A frase que fecha o argumento do tempo</div><div class="hl-d">"Percebe que esses 5 aninhos já fazem essa diferença? Imagina se você tivesse começado com 25, 26 anos. Essa diferença a mais significa: aposentar antes, tirar mais dinheiro por mês, ou diminuir o aporte. É por isso que teríamos que ter começado isso semana passada."</div></div></div>
       </div>
       <div class="dsec"><div class="dsec-t">Escala de aporte — acompanha a carreira médica</div>
       <div class="bg2">
@@ -685,8 +695,8 @@ imovel:{
     {id:'sonho',label:'O Sonho'},
     {id:'avista',label:'À Vista'},
     {id:'financiamento',label:'Financiamento'},
-    {id:'consorcio',label:'Consórcio'},
     {id:'amort',label:'Amortização'},
+    {id:'consorcio',label:'Consórcio'},
     {id:'comparativo',label:'Comparativo'},
     {id:'checklist',label:'Checklist'},
   ],
@@ -748,35 +758,6 @@ imovel:{
         <div class="calc-row"><div class="calc-l">Diferença de patrimônio líquido</div><div class="calc-v g">Cenário investimento: +R$ 3.000.000 a mais</div></div>
       </div>
       <div class="hl mt12"><div class="hl-ic">⚖️</div><div><div class="hl-t">Mas isso não significa que financiar é sempre errado</div><div class="hl-d">Para muitos médicos, ter o imóvel agora tem um valor emocional e familiar que justifica. O que não pode acontecer é tomar a decisão sem ver os números. Nosso papel é garantir que a decisão seja consciente e que o plano de amortização esteja estruturado.</div></div></div>
-      <div class="next-step" onclick="goStep('imovel','consorcio')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Modalidade 3: Consórcio</div></div><button class="ns-btn">Avançar →</button></div>
-    `,
-    consorcio:`
-      <div class="dsec"><div class="dsec-t">Consórcio — o que é e como funciona</div>
-      <div class="qt"><div class="qt-t">"Como você entende consórcio? Você já pensou em usar essa modalidade?"</div><div class="qt-a">Ouça a resposta antes de explicar — a maioria tem uma visão distorcida</div></div>
-      <div class="hl mt12"><div class="hl-ic">🤝</div><div><div class="hl-t">O consórcio é uma poupança coletiva</div><div class="hl-d">Um grupo de pessoas se reúne e paga uma parcela mensal. Todo mês, alguém do grupo é contemplado (por sorteio ou lance) e recebe a carta de crédito para comprar o imóvel. Ao final do prazo, todos foram contemplados.</div></div></div>
-      </div>
-      <div class="dsec"><div class="dsec-t">Exemplo real — consórcio de R$ 1.000.000</div>
-      <div class="calc">
-        <div class="calc-t">📋 Consórcio imobiliário: carta de R$ 1.000.000, prazo 200 meses</div>
-        <div class="calc-row"><div class="calc-l">Carta de crédito</div><div class="calc-v">R$ 1.000.000</div></div>
-        <div class="calc-row"><div class="calc-l">Taxa de administração total (tipicamente 15–18%)</div><div class="calc-v r">~R$ 160.000</div></div>
-        <div class="calc-row"><div class="calc-l">Parcela mensal aproximada (sem lance)</div><div class="calc-v">~R$ 5.800/mês</div></div>
-        <div class="calc-row"><div class="calc-l">Total pago ao final do prazo</div><div class="calc-v b">~R$ 1.160.000</div></div>
-        <div class="calc-row"><div class="calc-l">Total pago em financiamento equivalente (12% a.a.)</div><div class="calc-v r">~R$ 3.700.000</div></div>
-        <div class="calc-row"><div class="calc-l">Economia real vs. financiamento</div><div class="calc-v g">R$ 2.540.000 a menos!</div></div>
-      </div>
-      </div>
-      <div class="dsec"><div class="dsec-t">A estratégia do lance</div>
-      <div class="bg2">
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🎯</div><div class="blk-l">Lance Livre</div><div class="blk-t">Você oferece um percentual do valor da carta para ser contemplado antecipadamente. Quem der o maior lance ganha a contemplação. Médico com reserva de R$ 200k pode usar como lance para antecipar em anos a contemplação.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📈</div><div class="blk-l">Lance Embutido</div><div class="blk-t">O lance é descontado da própria carta de crédito. Ex.: carta de R$ 1M, lance de R$ 200k embutido → você recebe R$ 800k mas usa para um imóvel de até R$ 800k. Sem precisar ter o dinheiro.</div></div>
-      </div>
-      </div>
-      <div class="dsec"><div class="dsec-t">Quando o consórcio faz mais sentido</div>
-      <div class="bg2">
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">✅</div><div class="blk-l">Use consórcio quando...</div><div class="blk-t">Não tem urgência de morar no imóvel agora. Quer construir disciplina de poupança. Quer evitar juros altos. Vai investir o que sobra da diferença entre a parcela do consórcio e o que seria a parcela do financiamento.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⚠️</div><div class="blk-l">Cuidado com o consórcio quando...</div><div class="blk-t">Precisa do imóvel em uma data específica. Não tem reserva para dar lance e dependeria apenas de sorteio. Ou quando a administradora tem histórico ruim.</div></div>
-      </div></div>
       <div class="next-step" onclick="goStep('imovel','amort')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Amortização — como abater o financiamento de forma inteligente</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     amort:`
@@ -819,6 +800,32 @@ imovel:{
         <a href="https://amortizacao.arkoapp.com/" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir Simulador</a>
       </div>
       </div>
+      <div class="next-step" onclick="goStep('imovel','consorcio')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Modalidade 3: Consórcio</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    consorcio:`
+      <div class="dsec"><div class="dsec-t">A diferença fundamental: juros simples vs. compostos</div>
+      <div class="qt"><div class="qt-t">"Como você entende consórcio? Você já pensou em usar essa modalidade?"</div><div class="qt-a">Ouça antes de explicar — a maioria tem uma visão distorcida</div></div>
+      <div class="bg2 mt12">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📈</div><div class="blk-l">Financiamento — Juros Compostos</div><div class="blk-t">Os juros incidem sobre o saldo devedor que ainda inclui juros anteriores. Juros sobre juros. É por isso que R$ 1.000.000 financiado a 12% a.a. por 30 anos vira R$ 3.703.000 — você paga 3,7x o valor do imóvel.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📊</div><div class="blk-l">Consórcio — Juros Simples (taxa de administração)</div><div class="blk-t">Não há cobrança de juros. A administradora cobra apenas uma taxa de administração fixa (15–18% do total da carta), que incide uma única vez. Sem efeito de juros sobre juros — o custo é previsível e muito menor.</div></div>
+      </div>
+      <div class="hl mt12"><div class="hl-ic">💡</div><div><div class="hl-t">A diferença na prática</div><div class="hl-d">Um imóvel de R$ 1.000.000 via consórcio pode custar ~R$ 1.150.000 ao todo (15% de taxa adm.). O mesmo imóvel via financiamento de 30 anos pode custar R$ 3.703.000. Essa diferença de <strong>mais de R$ 2,5 milhões</strong> é o custo dos juros compostos.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Como funciona o consórcio</div>
+      <div class="hl"><div class="hl-ic">🤝</div><div><div class="hl-t">Uma poupança coletiva sem juros</div><div class="hl-d">Um grupo de pessoas contribui mensalmente. Todo mês, alguém do grupo recebe a carta de crédito para comprar o bem. Há três formas de ser contemplado — e entender cada uma muda completamente a estratégia.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">As 3 formas de ser contemplado</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Sorteio — a forma padrão</div><div class="fd">Todo mês, um ou mais participantes são sorteados e recebem a carta. É como uma loteria mensal: qualquer um pode ser contemplado no primeiro mês ou só no último. <strong>Não é possível prever quando</strong> — depende exclusivamente da sorte. Bom para quem não tem pressa e quer pagar o menor valor possível.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Lance Fixo — o "sorteio VIP"</div><div class="fd">Imagine que de 1.000 pessoas no grupo, apenas 100 conseguem dar um lance mínimo de 30% do valor da carta. Agora o sorteio acontece <strong>só entre essas 100 pessoas</strong> — não entre as 1.000. A chance de ser contemplado sobe de 0,1% para 1% ao mês de uma vez só. Quem tem uma reserva disponível e consegue comprometer esse percentual entra numa fila muito menor e mais rápida.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Lance Livre — o leilão reverso</div><div class="fd">Funciona como um leilão: quem oferecer o maior percentual do valor da carta naquele mês ganha a contemplação. <strong>Os percentuais de lance tendem a cair ao longo do tempo</strong> — no início do grupo, os lances são mais altos porque há muita gente disputando. Nos meses finais, quase todos já foram contemplados e os poucos restantes conseguem com lances menores. Para quem tem mais tempo disponível, esperar o grupo amadurecer pode significar ser contemplado com um lance bem menor.</div></div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Quando faz sentido usar consórcio</div>
+      <div class="bg2">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">✅</div><div class="blk-l">Use consórcio quando...</div><div class="blk-t">Não precisa do imóvel imediatamente. Quer fugir dos juros compostos do financiamento. Tem ou vai acumular reserva para dar lance e forçar uma contemplação antecipada.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">⚠️</div><div class="blk-l">Cuidado com o consórcio quando...</div><div class="blk-t">Precisa do imóvel em uma data específica e não pode depender de sorteio. Ou quando não tem reserva para dar lance e ficaria dependendo apenas da sorte mensal.</div></div>
+      </div></div>
       <div class="next-step" onclick="goStep('imovel','comparativo')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Comparativo final das 3 modalidades</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     comparativo:`
@@ -827,7 +834,7 @@ imovel:{
         <div class="crow h4 header"><div class="cc">Modalidade</div><div class="cc">Acesso ao imóvel</div><div class="cc">Custo total</div><div class="cc">Melhor para quem...</div></div>
         <div class="crow h4"><div class="cc" style="font-weight:700">💵 À Vista</div><div class="cc pro">Imediato, com desconto</div><div class="cc pro">~R$ 900.000 (com desconto)</div><div class="cc">Tem o capital acumulado e não quer comprometer fluxo mensal</div></div>
         <div class="crow h4"><div class="cc" style="font-weight:700">🏦 Financiamento 30a 12%</div><div class="cc pro">Imediato</div><div class="cc con">~R$ 3.700.000 (quase 4x!)</div><div class="cc">Precisa do imóvel agora e tem renda alta e estável para suportar parcela</div></div>
-        <div class="crow h4"><div class="cc" style="font-weight:700">🤝 Consórcio 200 meses</div><div class="cc warn">Incerto (sorteio / lance)</div><div class="cc b">~R$ 1.160.000 (só taxa adm.)</div><div class="cc">Não tem urgência, quer fugir dos juros e tem disciplina de poupança</div></div>
+        <div class="crow h4"><div class="cc" style="font-weight:700">🤝 Consórcio 200 meses</div><div class="cc warn">Incerto (sorteio / lance)</div><div class="cc b">~R$ 1.150.000 (só taxa adm.)</div><div class="cc">Não tem urgência, quer fugir dos juros compostos e tem disciplina de poupança</div></div>
       </div>
       <div class="hl mt16"><div class="hl-ic">🎯</div><div><div class="hl-t">Nosso papel — evitar a decisão errada</div><div class="hl-d">O cliente não pode assinar um financiamento de R$ 3,7 milhões achando que está pagando R$ 1 milhão. Nosso papel é mostrar esses números antes da decisão, propor o melhor caminho e estruturar o plano de amortização caso o financiamento seja a escolha.</div></div></div>
       </div>
@@ -873,7 +880,7 @@ investimento:{
         <div class="tri"><div class="tri-ic">📊</div><div class="tri-n">Rentabilidade</div><div class="tri-d">Retorno gerado ao longo do tempo. Quanto maior o prazo aceito e o risco tolerado, maior o potencial.</div></div>
         <div class="tri"><div class="tri-ic">🛡️</div><div class="tri-n">Segurança</div><div class="tri-d">Proteção do capital. FGC, Tesouro Direto, rating do emissor — cada ativo tem um nível de proteção diferente.</div></div>
       </div>
-      <div class="hl mt16"><div class="hl-ic">🏋️</div><div><div class="hl-t">A analogia da academia</div><div class="hl-d">"Conseguir ser gigantesco, sequinho e natural ao mesmo tempo? Não existe — quem é gigante e seco usa alguma coisa extra. O mesmo vale para investimento: não tem como maximizar os três pilares ao mesmo tempo. Todo produto equilibra o tripé de forma diferente."</div></div></div>
+      <div class="hl mt16"><div class="hl-ic">🚌</div><div><div class="hl-t">A analogia do transporte</div><div class="hl-d">"Pense em qualquer meio de transporte: você quer <strong>segurança</strong>, quer que seja <strong>barato</strong> e quer <strong>velocidade</strong>. Mas não existe transporte que maximize os três ao mesmo tempo. Um avião é rápido e seguro — mas é caro. Um ônibus é barato e seguro — mas é lento. Uma moto é rápida e barata — mas é arriscada. Investimento é exatamente igual: todo produto equilibra o tripé de forma diferente. Não existe maximizar segurança, rentabilidade e liquidez ao mesmo tempo."</div></div></div>
       </div>
       <div class="dsec"><div class="dsec-t">Consequência prática: você precisa de mais de um investimento</div>
       <div class="wb"><div class="wb-ic">⚠️</div><div><div class="wb-t">Por que não deixar tudo no mesmo bolo?</div><div class="wb-d">Quem deixa tudo em liquidez diária perde rentabilidade. Quem coloca tudo em renda variável fica sem acesso em emergências. Quem só tem renda fixa longa pode perder oportunidades. A segmentação resolve esse problema.</div></div></div>
@@ -889,8 +896,13 @@ investimento:{
         <div class="fstep"><div class="fn">4</div><div><div class="ft">Aposentadoria / Longo Prazo (7+ anos)</div><div class="fd">VGBL, fundo multimercado, renda variável progressiva. <strong>Rentabilidade maximizada — o tempo trabalha a favor.</strong> Aqui aceita-se volatilidade porque há prazo para se recuperar.</div></div></div>
       </div>
       </div>
-      <div class="dsec"><div class="dsec-t">O papel do consultor na seleção de ativos</div>
-      <div class="hl"><div class="hl-ic">🎯</div><div><div class="hl-t">Para isso existe o assessor</div><div class="hl-d">Após entender os objetivos do cliente e segmentar o dinheiro por prazo, o assessor identifica o melhor ativo específico para cada camada. Existe um universo de opções em cada nível — escolher bem faz diferença de centenas de milhares de reais ao longo dos anos.</div></div></div>
+      <div class="dsec"><div class="dsec-t">O tripé de pessoas: cliente, consultor e assessor</div>
+      <div class="bg3">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">👨‍⚕️</div><div class="blk-l">Cliente</div><div class="blk-t">Traz os objetivos, os sonhos, os prazos e a realidade de vida. É para ele que todo o plano é construído. Não precisa entender de finanças — precisa ser bem representado.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🧭</div><div class="blk-l">Consultor — representa o cliente</div><div class="blk-t">É o advogado financeiro do cliente. Entende os objetivos, traduz em estratégia e <strong>defende os interesses do cliente</strong> em todas as decisões. Não é neutro — está do lado do cliente.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏦</div><div class="blk-l">Assessor — representa o mercado</div><div class="blk-t">É o especialista em produtos financeiros. Conhece o universo de ativos disponíveis e executa as alocações. O consultor define <em>o que</em> fazer; o assessor sabe <em>como</em> fazer dentro do mercado.</div></div>
+      </div>
+      <div class="hl mt12"><div class="hl-ic">⚖️</div><div><div class="hl-t">Por que ter os dois?</div><div class="hl-d">O assessor sozinho representa o mercado — ele tem incentivo de vender produtos. O consultor sozinho pode não ter acesso a todos os produtos. Juntos, o cliente tem quem o defenda (consultor) e quem execute da melhor forma possível (assessor). É essa estrutura que garante decisões sem conflito de interesse.</div></div></div>
       </div>
       <div class="next-step" onclick="goStep('investimento','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Mostrar a plataforma</div></div><button class="ns-btn">Avançar →</button></div>
     `,
@@ -1138,68 +1150,85 @@ carro:{
 },
 
 familia:{
-  icon:'👨‍👩‍👧',label:'Estabilidade Familiar',eyebrow:'Proteção & Blindagem',
+  icon:'👨‍👩‍👧',label:'Estabilidade Familiar',eyebrow:'Organização + Investimento',
   title:'<em>Estabilidade</em> Familiar',
-  lead:'Estabilidade familiar não é um sentimento vago — é uma estrutura construída conscientemente com investimento, proteção patrimonial e planejamento.',
+  lead:'Estabilidade familiar é o resultado natural de dois pilares bem construídos: organização financeira sólida e uma estratégia de investimento coerente com os objetivos da família.',
   steps:[
     {id:'diagnostico',label:'Diagnóstico'},
-    {id:'blindagem',label:'Blindagem'},
-    {id:'holdings',label:'Holdings'},
+    {id:'organizacao',label:'Organização Financeira'},
+    {id:'investimento',label:'Investimento Familiar'},
     {id:'app',label:'Plataforma'},
     {id:'checklist',label:'Checklist'},
   ],
   content:{
     diagnostico:`
       <div class="dsec"><div class="dsec-t">O que é estabilidade para você?</div>
-      <div class="qt"><div class="qt-t">"Antes de propor qualquer solução, preciso entender o que estabilidade familiar significa para você especificamente. É ter a faculdade dos filhos garantida? É não depender de um único hospital? É proteger o patrimônio de processos? É ter renda mesmo se ficar doente por 6 meses?"</div><div class="qt-a">Ouça antes de propor — cada médico tem uma definição diferente</div></div>
+      <div class="qt"><div class="qt-t">"Antes de qualquer número, me conta: o que seria estabilidade financeira para sua família? Não depender de um único hospital? Ter a faculdade dos filhos garantida? Saber que se você parar de trabalhar por 6 meses a família não sente? Me conta como você enxerga isso."</div><div class="qt-a">Ouça antes de propor — cada família tem uma definição diferente</div></div>
       <div class="flow mt12">
-        <div class="fstep"><div class="fn">1</div><div><div class="ft">Qual é o maior risco para a sua renda hoje?</div><div class="fd">Dependência de um único plantão? Hospital que pode cortar o contrato? Saúde frágil? Processos? Identificar o risco principal direciona a proteção mais urgente.</div></div></div>
-        <div class="fstep"><div class="fn">2</div><div><div class="ft">Se você ficasse 6 meses sem trabalhar, o que aconteceria?</div><div class="fd">A maioria dos médicos não tem resposta tranquila para essa pergunta. Ela abre a conversa sobre reserva de emergência, seguro de renda e planejamento de proteção.</div></div></div>
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Se você ficasse 6 meses sem trabalhar, o que aconteceria?</div><div class="fd">A maioria dos médicos não tem resposta tranquila para essa pergunta. Ela abre a conversa sobre reserva de emergência e a importância de construir patrimônio que trabalhe mesmo quando você não está trabalhando.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Você sabe exatamente quanto sua família gasta por mês?</div><div class="fd">Se a resposta for vaga ("acho que uns R$ 15k..."), a organização financeira é o primeiro passo urgente. Sem saber o quanto sai, é impossível construir estabilidade real.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Você tem algum investimento separado para objetivos familiares?</div><div class="fd">Faculdade dos filhos, intercâmbio, emergências — cada um exige um produto e um prazo diferente. Descobrir se esses objetivos têm recursos destinados é parte do diagnóstico.</div></div></div>
       </div></div>
-      <div class="next-step" onclick="goStep('familia','blindagem')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Blindagem pessoal e patrimonial</div></div><button class="ns-btn">Avançar →</button></div>
+      <div class="next-step" onclick="goStep('familia','organizacao')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Pilar 1: Organização financeira</div></div><button class="ns-btn">Avançar →</button></div>
     `,
-    blindagem:`
-      <div class="dsec"><div class="dsec-t">Blindagem em 4 camadas</div>
+    organizacao:`
+      <div class="dsec"><div class="dsec-t">Pilar 1 — Organização financeira é a base da estabilidade</div>
+      <div class="hl"><div class="hl-ic">📊</div><div><div class="hl-t">Não tem como construir estabilidade no escuro</div><div class="hl-d">Estabilidade familiar começa quando a família sabe exatamente quanto entra, quanto sai, para onde vai cada real e quanto sobra para investir. Sem esse controle, qualquer imprevisto vira crise.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">O que o controle financeiro entrega à família</div>
       <div class="flow">
-        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reserva de Emergência Familiar</div><div class="fd">6–12 meses de despesas da família (não só do médico). Se o médico parar de ganhar amanhã, a família funciona normalmente por um ano enquanto uma solução é encontrada.</div></div></div>
-        <div class="fstep"><div class="fn">2</div><div><div class="ft">Seguro de Vida com Cobertura por Invalidez</div><div class="fd">Um médico de 38 anos que ganha R$ 50.000/mês e vai trabalhar até os 60 tem um capital humano de ~R$ 13.200.000. O seguro protege esse valor para a família se ele falecer ou ficar inválido permanentemente.</div></div></div>
-        <div class="fstep"><div class="fn">3</div><div><div class="ft">Seguro de Renda por Incapacidade Temporária</div><div class="fd">Paga uma renda mensal se o médico ficar incapacitado temporariamente (cirurgia, acidente, doença grave). Cobre o período até a recuperação.</div></div></div>
-        <div class="fstep"><div class="fn">4</div><div><div class="ft">Responsabilidade Civil Médica</div><div class="fd">Cobre indenizações por processos de erro médico. Médico sem esse seguro coloca o patrimônio pessoal em risco direto a cada procedimento realizado.</div></div></div>
-      </div></div>
-      <div class="next-step" onclick="goStep('familia','holdings')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Holdings e proteção patrimonial avançada</div></div><button class="ns-btn">Avançar →</button></div>
-    `,
-    holdings:`
-      <div class="dsec"><div class="dsec-t">Holdings — por que todo médico com patrimônio precisa avaliar</div>
-      <div class="hl"><div class="hl-ic">🏢</div><div><div class="hl-t">O que é uma holding familiar?</div><div class="hl-d">Uma empresa (Ltda. ou S.A.) que detém os bens e investimentos da família. O médico não possui os bens diretamente — a holding possui. Isso cria uma barreira legal entre o patrimônio pessoal e os riscos profissionais.</div></div></div>
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Previsibilidade</div><div class="fd">Saber com precisão o custo de vida mensal da família — fixos, variáveis, recorrentes. Com isso, a reserva de emergência é calculada com exatidão: <strong>6–12 meses desse número</strong>, não um chute.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Eliminação de desperdícios invisíveis</div><div class="fd">Assinaturas esquecidas, gastos duplicados, serviços que ninguém usa. O software da Arko identifica esses vazamentos e os elimina — liberando capital para investir sem reduzir qualidade de vida.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Objetivos familiares com aporte definido</div><div class="fd">Faculdade do filho em 15 anos, intercâmbio em 8 anos, reforma da casa em 3 anos — cada objetivo tem um prazo, um valor e um aporte mensal calculado. Nada fica "vou guardar quando sobrar".</div></div></div>
       </div>
-      <div class="dsec"><div class="dsec-t">Os 3 principais benefícios</div>
-      <div class="bg3">
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🛡️</div><div class="blk-l">Proteção contra processos</div><div class="blk-t">Um processo por erro médico não pode alcançar imóveis, investimentos e outros bens que estão no nome da holding — apenas os bens em nome pessoal.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📉</div><div class="blk-l">Redução tributária</div><div class="blk-t">Rendimentos de aluguéis e dividendos dentro da holding pagam menos imposto do que na pessoa física. Economia real de 10–15% sobre esses rendimentos.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏛️</div><div class="blk-l">Sucessão simplificada</div><div class="blk-t">Transferir cotas da holding aos herdeiros em vida elimina o inventário — economiza meses de processo e até 8% de ITCMD que seria pago.</div></div>
-      </div>
-      </div>
-      <div class="next-step" onclick="goStep('familia','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Plataforma e acompanhamento</div></div><button class="ns-btn">Avançar →</button></div>
-    `,
-    app:`
-      <div class="dsec"><div class="dsec-t">Organização familiar na plataforma</div>
-      <div class="plat-banner">
-        <div class="pb-left"><div class="pb-ic">👨‍👩‍👧</div><div class="pb-t">Visão familiar na Plataforma Arko</div><div class="pb-d">Mostre ao cliente como a plataforma organiza o patrimônio familiar — investimentos, objetivos dos filhos (faculdade, intercâmbio), reserva de emergência e metas de longo prazo — tudo em um só lugar.</div></div>
+      <div class="plat-banner mt16">
+        <div class="pb-left"><div class="pb-ic">👨‍👩‍👧</div><div class="pb-t">Visão familiar na Plataforma Arko</div><div class="pb-d">Mostre ao cliente como todos os objetivos da família ficam organizados em um só lugar — com aportes, prazos e progresso em tempo real. O cliente vê a estabilidade sendo construída mês a mês.</div></div>
         <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Ver Plataforma</a>
       </div>
       </div>
-      <div class="hl"><div class="hl-ic">✅</div><div><div class="hl-t">Estabilidade é a consequência do plano</div><div class="hl-d">Com controle financeiro via software, investimentos segmentados, seguros adequados e blindagem patrimonial estruturada — a estabilidade familiar não é um desejo vago. Ela é a consequência previsível de um plano bem executado.</div></div></div>
+      <div class="next-step" onclick="goStep('familia','investimento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Pilar 2: Investimento familiar estratégico</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    investimento:`
+      <div class="dsec"><div class="dsec-t">Pilar 2 — Investimento: o patrimônio que trabalha pela família</div>
+      <div class="hl"><div class="hl-ic">📈</div><div><div class="hl-t">Estabilidade real = renda que não depende exclusivamente do trabalho do médico</div><div class="hl-d">O médico que tem apenas a renda do trabalho está sempre a um acidente, doença ou processo de distância de uma crise familiar. O patrimônio investido cria uma segunda fonte de renda — e é esse segundo motor que garante estabilidade duradoura.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">A estratégia de investimento familiar</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reserva de emergência familiar — a base</div><div class="fd">6–12 meses das despesas familiares em liquidez imediata. Esse dinheiro não é para rendimento — é para a família dormir tranquila. Calculado com precisão via controle de fluxo de caixa.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Objetivos de curto e médio prazo — carteiras segmentadas</div><div class="fd">Cada objetivo familiar tem seu produto certo: intercâmbio do filho em 5 anos → LCI/LCA ou CRI. Reforma da casa em 2 anos → CDB pré-fixado. Cada prazo tem o produto adequado para maximizar rendimento sem arriscar o objetivo.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Patrimônio de longo prazo — a independência</div><div class="fd">O plano de aposentadoria é o maior ativo da estabilidade familiar. Um médico com R$ 3–5M investidos pode reduzir a carga de trabalho, recusar plantões ruins e estar presente para a família — porque o patrimônio já sustenta parte do estilo de vida.</div></div></div>
+      </div>
+      </div>
+      <div class="dsec"><div class="dsec-t">O resultado quando os dois pilares funcionam juntos</div>
+      <div class="calc">
+        <div class="calc-t">📋 Família com organização + investimento bem estruturado</div>
+        <div class="calc-row"><div class="calc-l">Sabe exatamente quanto gasta por mês</div><div class="calc-v g">✓ Controle total via plataforma</div></div>
+        <div class="calc-row"><div class="calc-l">Tem reserva de emergência calculada</div><div class="calc-v g">✓ 6–12 meses cobertos</div></div>
+        <div class="calc-row"><div class="calc-l">Cada objetivo familiar tem aporte definido</div><div class="calc-v g">✓ Faculdade, intercâmbio, reforma — tudo no plano</div></div>
+        <div class="calc-row"><div class="calc-l">Patrimônio crescendo automaticamente</div><div class="calc-v g">✓ Juros compostos trabalhando 24h</div></div>
+        <div class="calc-row"><div class="calc-l">Imprevisto não vira crise</div><div class="calc-v g">✓ Reserva absorve sem comprometer investimentos</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('familia','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Ver tudo na plataforma</div></div><button class="ns-btn">Avançar →</button></div>
+    `,
+    app:`
+      <div class="dsec"><div class="dsec-t">Demonstração — a estabilidade familiar na tela</div>
+      <div class="plat-banner">
+        <div class="pb-left"><div class="pb-ic">🎯</div><div class="pb-t">Plataforma Arko — Objetivos Familiares</div><div class="pb-d">Abra ao vivo e mostre: o orçamento familiar, os objetivos dos filhos com progresso, a reserva de emergência e o plano de aposentadoria. Em 30 segundos o cliente entende o que significa ter estabilidade organizada.</div></div>
+        <a href="https://www.arkoapp.com/home" target="_blank" class="cta">Abrir ao Vivo</a>
+      </div>
+      <div class="hl mt16"><div class="hl-ic">✅</div><div><div class="hl-t">Estabilidade é consequência — não coincidência</div><div class="hl-d">Com organização financeira precisa e investimento segmentado por objetivo, a estabilidade familiar não é sorte nem fruto de ganhar muito — é o resultado previsível de um plano bem executado e acompanhado.</div></div></div>
       <div class="next-step" onclick="goStep('familia','checklist')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Checklist</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     checklist:`
       <div class="dsec"><div class="dsec-t">Checklist de estabilidade familiar</div>
       <div class="cl">
-        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Reserva de emergência familiar</strong> — 6–12 meses de despesas da família</div></div>
-        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Seguro de vida e invalidez</strong> compatível com capital humano do médico</div></div>
-        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Responsabilidade civil médica</strong> ativa e adequada ao tipo de procedimento</div></div>
-        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Análise de holding</strong> — verificar se o patrimônio atual justifica a estrutura</div></div>
-        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Planejamento sucessório básico</strong> — beneficiários definidos em previdência</div></div>
-        <div class="ci"><div class="cb">✓</div><div class="cl-l">Patrimônio familiar <strong>visível e organizado</strong> na plataforma</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Diagnóstico feito</strong> — cliente sabe o que "estabilidade" significa para sua família</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Controle de gastos</strong> ativo — sabe exatamente o custo de vida mensal familiar</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Reserva de emergência</strong> calculada e sendo construída (6–12 meses)</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Objetivos familiares</strong> mapeados com aportes e prazos (filhos, reforma, etc.)</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l"><strong>Plano de aposentadoria</strong> em curso — o maior ativo da estabilidade familiar</div></div>
+        <div class="ci"><div class="cb">✓</div><div class="cl-l">Tudo <strong>visível na plataforma</strong> — cliente sabe onde está cada objetivo</div></div>
       </div></div>
       <div class="cta-row"><a href="https://www.arkoapp.com/home" target="_blank" class="cta">Plataforma Arko</a></div>
     `
@@ -1207,59 +1236,78 @@ familia:{
 },
 
 outros:{
-  icon:'🎯',label:'Outros Objetivos — 360°',eyebrow:'Planejamento 360°',
-  title:'Planejamento <em>360°</em>',
-  lead:'A Arko não cuida apenas de investimentos. O ecossistema completo cobre cada dimensão financeira da vida de um médico — de contabilidade a holdings, de expansão a acompanhamento contínuo.',
+  icon:'🎯',label:'Outros Objetivos — Blindagens & Holdings',eyebrow:'Proteção Avançada',
+  title:'Blindagens &amp; <em>Holdings</em>',
+  lead:'Para médicos com patrimônio em crescimento, estruturar proteções jurídicas e tributárias não é luxo — é necessidade. Holdings, blindagens e PJ bem estruturada podem representar centenas de milhares de reais de diferença.',
   steps:[
+    {id:'blindagem',label:'Blindagem Pessoal'},
     {id:'holdings',label:'Holdings'},
-    {id:'contabilidade',label:'Contabilidade'},
-    {id:'expansao',label:'Expansão Patrimonial'},
+    {id:'pj',label:'PJ Médica'},
     {id:'acompanhamento',label:'Acompanhamento'},
     {id:'app',label:'Plataforma'},
   ],
   content:{
-    holdings:`
-      <div class="dsec"><div class="dsec-t">Holdings — estruturação avançada do patrimônio</div>
+    blindagem:`
+      <div class="dsec"><div class="dsec-t">Blindagem pessoal e patrimonial — por que médicos precisam mais do que outros</div>
+      <div class="hl"><div class="hl-ic">⚕️</div><div><div class="hl-t">Médico é um dos profissionais com maior exposição a processos judiciais no Brasil</div><div class="hl-d">Um processo por erro médico, mesmo que infundado, pode durar anos e custar caro. Sem blindagem, o patrimônio pessoal — imóveis, investimentos, conta bancária — está exposto diretamente.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">As 4 camadas de proteção</div>
       <div class="flow">
-        <div class="fstep"><div class="fn">1</div><div><div class="ft">Holding Patrimonial</div><div class="fd">Concentra imóveis, investimentos e bens da família. Protege contra processos, simplifica inventário e reduz carga tributária sobre aluguéis e dividendos.</div></div></div>
-        <div class="fstep"><div class="fn">2</div><div><div class="ft">PJ Médica bem estruturada</div><div class="fd">Médico como PJ com pró-labore otimizado pode reduzir a carga tributária de 27,5% (pessoa física) para 15–20% efetivo. Estrutura incorreta pode custar dezenas de milhares por ano.</div></div></div>
-        <div class="fstep"><div class="fn">3</div><div><div class="ft">Combinando holding + PJ médica</div><div class="fd">A PJ médica opera os serviços. A holding recebe dividendos da PJ e administra o patrimônio. Resultado: menor imposto na entrada (PJ) e proteção patrimonial na saída (holding).</div></div></div>
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Responsabilidade Civil Médica (RCM)</div><div class="fd">Seguro obrigatório para qualquer médico que realize procedimentos. Cobre indenizações por processos de erro médico. Sem o RCM, uma condenação atinge diretamente o patrimônio pessoal. <strong>É o primeiro seguro que todo médico precisa ter.</strong></div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Seguro de Vida com Invalidez Permanente</div><div class="fd">Um médico de 38 anos com renda de R$ 50.000/mês que trabalha até os 65 tem capital humano de ~R$ 16.200.000. O seguro protege a família se ele falecer ou ficar permanentemente inválido. <strong>Prêmio mensal costuma ser menos de 0,1% desse valor.</strong></div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Seguro de Renda por Incapacidade Temporária</div><div class="fd">Paga uma renda mensal se o médico ficar incapacitado temporariamente — acidente, cirurgia, doença grave. Cobre o período de recuperação sem comprometer investimentos ou reserva de emergência.</div></div></div>
+        <div class="fstep"><div class="fn">4</div><div><div class="ft">Separação patrimonial (via holding)</div><div class="fd">A proteção mais avançada: o patrimônio pessoal não está mais em nome do médico — está em nome da holding. Processos contra o médico não alcançam os bens que estão na estrutura jurídica correta.</div></div></div>
       </div></div>
-      <div class="next-step" onclick="goStep('outros','contabilidade')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Contabilidade integrada</div></div><button class="ns-btn">Avançar →</button></div>
+      <div class="next-step" onclick="goStep('outros','holdings')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Holdings — estrutura jurídica de proteção</div></div><button class="ns-btn">Avançar →</button></div>
     `,
-    contabilidade:`
-      <div class="dsec"><div class="dsec-t">Contabilidade integrada à vida financeira pessoal</div>
-      <div class="bg2">
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📋</div><div class="blk-l">IRPF otimizado</div><div class="blk-t">Declaração de imposto de renda com todas as deduções levantadas. Despesas médicas, previdência privada (PGBL), dependentes — cada R$ 1 de dedução economiza até R$ 0,27 de imposto.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏥</div><div class="blk-l">PJ médica bem estruturada</div><div class="blk-t">Regime tributário correto, pró-labore otimizado, distribuição de dividendos isenta — a diferença entre uma PJ bem e mal estruturada pode ser R$ 50.000–150.000/ano para um médico de alta renda.</div></div>
-      </div></div>
-      <div class="next-step" onclick="goStep('outros','expansao')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Expansão patrimonial</div></div><button class="ns-btn">Avançar →</button></div>
+    holdings:`
+      <div class="dsec"><div class="dsec-t">O que é uma holding familiar?</div>
+      <div class="hl"><div class="hl-ic">🏢</div><div><div class="hl-t">Uma empresa que detém o patrimônio da família</div><div class="hl-d">A holding é uma empresa (Ltda. ou S.A.) criada para ser a proprietária dos bens e investimentos da família. O médico não possui o imóvel diretamente — a holding possui. Isso cria uma barreira legal entre o patrimônio pessoal e qualquer risco profissional ou pessoal.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Os 3 principais benefícios da holding</div>
+      <div class="bg3">
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🛡️</div><div class="blk-l">Proteção contra processos</div><div class="blk-t">Bens no nome da holding não podem ser penhorados em processos contra o médico pessoa física. A barreira jurídica protege imóveis, investimentos e outros ativos acumulados ao longo da carreira.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📉</div><div class="blk-l">Redução de impostos</div><div class="blk-t">Rendimentos de aluguéis na pessoa física podem pagar até 27,5% de IR. Dentro de uma holding bem estruturada, esse mesmo rendimento paga 11–15%. Em um portfólio de imóveis, a economia anual pode ser de dezenas de milhares de reais.</div></div>
+        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏛️</div><div class="blk-l">Sucessão simplificada</div><div class="blk-t">Transferir cotas da holding aos herdeiros em vida evita o inventário. Sem holding: inventário pode durar 2–5 anos e custar até 8% de ITCMD. Com holding: doação em vida de cotas com cláusula de usufruto e inalienabilidade.</div></div>
+      </div>
+      <div class="calc mt16">
+        <div class="calc-t">📋 Exemplo: médico com 3 imóveis para aluguel, R$ 18.000/mês em aluguéis</div>
+        <div class="calc-row"><div class="calc-l">IR sobre aluguel — pessoa física (27,5%)</div><div class="calc-v r">R$ 4.950/mês = R$ 59.400/ano</div></div>
+        <div class="calc-row"><div class="calc-l">IR sobre aluguel — holding (Lucro Presumido ~14%)</div><div class="calc-v g">R$ 2.520/mês = R$ 30.240/ano</div></div>
+        <div class="calc-row"><div class="calc-l">Economia tributária anual</div><div class="calc-v g">R$ 29.160/ano</div></div>
+        <div class="calc-row"><div class="calc-l">Economia em 10 anos (sem correção)</div><div class="calc-v g">R$ 291.600 a menos em impostos</div></div>
+      </div>
+      </div>
+      <div class="next-step" onclick="goStep('outros','pj')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ PJ médica bem estruturada</div></div><button class="ns-btn">Avançar →</button></div>
     `,
-    expansao:`
-      <div class="dsec"><div class="dsec-t">Expansão patrimonial — depois da base consolidada</div>
-      <div class="hl"><div class="hl-ic">🚀</div><div><div class="hl-t">Quando pensar em expansão?</div><div class="hl-d">Após reserva de emergência constituída, plano de aposentadoria em curso e dívidas caras quitadas — aí faz sentido pensar em crescimento acelerado: imóveis para renda, renda variável, investimentos internacionais.</div></div></div>
-      <div class="bg3 mt16">
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🏢</div><div class="blk-l">Imóveis para Renda</div><div class="blk-t">Imóvel comercial ou FII gerando aluguel. Complementa a renda passiva da aposentadoria com um ativo de renda real.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">🌎</div><div class="blk-l">Diversificação Internacional</div><div class="blk-t">ETFs globais, conta no exterior. Protege contra risco Brasil, diversifica em dólar e acessa os maiores mercados do mundo.</div></div>
-        <div class="blk"><div class="blk-ac"></div><div class="blk-ic">📈</div><div class="blk-l">Renda Variável Progressiva</div><div class="blk-t">À medida que o patrimônio cresce e o prazo da aposentadoria aumenta, aumentar gradualmente a exposição a renda variável para turbinar a rentabilidade.</div></div>
-      </div></div>
+    pj:`
+      <div class="dsec"><div class="dsec-t">PJ médica — a diferença entre pagar certo e pagar errado</div>
+      <div class="wb"><div class="wb-ic">🚨</div><div><div class="wb-t">A maioria dos médicos PJ não está estruturada da forma mais eficiente</div><div class="wb-d">Escolher o regime tributário errado, pagar pró-labore acima do necessário ou distribuir lucros sem planejamento pode custar entre R$ 50.000 e R$ 200.000/ano a mais em impostos.</div></div></div>
+      </div>
+      <div class="dsec"><div class="dsec-t">Os pontos críticos da PJ médica</div>
+      <div class="flow">
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Regime tributário correto</div><div class="fd">Simples Nacional, Lucro Presumido ou Lucro Real? Dependendo da receita bruta e do tipo de serviço, a diferença de carga tributária pode ser de 8% a 20% do faturamento. <strong>Essa escolha precisa ser revisada anualmente.</strong></div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Pró-labore otimizado</div><div class="fd">O pró-labore é o salário do médico da PJ — sobre ele incide INSS e IR. Manter o pró-labore no mínimo necessário e distribuir o restante como dividendos (isentos de IR) é a estratégia-padrão para reduzir a carga tributária.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Combinando PJ + Holding</div><div class="fd">A PJ médica opera os serviços e gera o lucro. A holding recebe dividendos da PJ e administra o patrimônio. <strong>Menor imposto na entrada (PJ eficiente) + proteção patrimonial na saída (holding).</strong> É a estrutura mais eficiente para médicos com patrimônio crescente.</div></div></div>
+      </div>
+      </div>
       <div class="next-step" onclick="goStep('outros','acompanhamento')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Acompanhamento contínuo</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     acompanhamento:`
-      <div class="dsec"><div class="dsec-t">Acompanhamento de longo prazo — o que diferencia a Arko</div>
+      <div class="dsec"><div class="dsec-t">Acompanhamento de longo prazo — o diferencial Arko</div>
       <div class="flow">
-        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reuniões periódicas de revisão</div><div class="fd">Check-ins regulares para revisar progresso, ajustar aportes conforme renda muda, rebalancear carteira e atualizar objetivos. O plano não é engessado — evolui com a vida.</div></div></div>
-        <div class="fstep"><div class="fn">2</div><div><div class="ft">Resposta a eventos de vida</div><div class="fd">Casamento, filhos, mudança de cidade, novo emprego, abertura de clínica — cada evento exige revisão do plano. A Arko acompanha essas transições ao vivo.</div></div></div>
-        <div class="fstep"><div class="fn">3</div><div><div class="ft">Consultoria em decisões grandes</div><div class="fd">Antes de comprar um imóvel, assinar um consórcio, fazer um investimento grande ou mudar de emprego — o cliente tem um parceiro especializado para avaliar o impacto financeiro.</div></div></div>
+        <div class="fstep"><div class="fn">1</div><div><div class="ft">Reuniões periódicas de revisão</div><div class="fd">Check-ins regulares para revisar progresso, ajustar aportes conforme a renda muda, rebalancear carteira e atualizar objetivos. O plano não é engessado — evolui com a vida do cliente.</div></div></div>
+        <div class="fstep"><div class="fn">2</div><div><div class="ft">Resposta a eventos de vida</div><div class="fd">Casamento, filhos, mudança de cidade, abertura de clínica, compra de imóvel — cada evento exige revisão do plano. A Arko acompanha essas transições e ajusta a estrutura quando necessário.</div></div></div>
+        <div class="fstep"><div class="fn">3</div><div><div class="ft">Consultoria em decisões grandes</div><div class="fd">Antes de montar uma holding, assinar um financiamento, abrir uma nova PJ ou fazer um investimento grande — o cliente tem um parceiro especializado para avaliar o impacto financeiro e tributário.</div></div></div>
       </div>
-      <div class="qt mt12"><div class="qt-t">"Victor Cunha é médico e especialista em finanças. A equipe Arko entende a jornada de residente para especialista para sócio de clínica. Fala a mesma língua que o cliente."</div><div class="qt-a">O diferencial Arko</div></div>
+      <div class="qt mt12"><div class="qt-t">"Victor Cunha é médico ortopedista e especialista em finanças. A equipe Arko entende a jornada de residente para especialista para sócio de clínica — e fala a mesma língua que o cliente."</div><div class="qt-a">O diferencial Arko</div></div>
       </div>
       <div class="next-step" onclick="goStep('outros','app')"><div><div class="ns-l">Próximo passo</div><div class="ns-t">↓ Plataforma</div></div><button class="ns-btn">Avançar →</button></div>
     `,
     app:`
       <div class="dsec"><div class="dsec-t">Tudo integrado na plataforma</div>
       <div class="plat-banner">
-        <div class="pb-left"><div class="pb-ic">🎯</div><div class="pb-t">Plataforma Arko — Visão 360°</div><div class="pb-d">Aposentadoria, imóvel, viagem, carro, holding, organização financeira — tudo visível em um só lugar. O cliente acompanha cada objetivo em tempo real e o consultor enxerga oportunidades de ajuste continuamente.</div></div>
+        <div class="pb-left"><div class="pb-ic">🎯</div><div class="pb-t">Plataforma Arko — Visão 360°</div><div class="pb-d">Aposentadoria, imóvel, viagem, carro, organização financeira, holdings e blindagens — tudo acompanhado em um só lugar. O consultor enxerga oportunidades de ajuste e o cliente acompanha cada objetivo em tempo real.</div></div>
         <a href="https://www.arkoapp.com/home" target="_blank" class="cta"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Acessar Plataforma</a>
       </div>
       </div>
